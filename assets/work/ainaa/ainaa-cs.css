@@ -1936,3 +1936,46 @@
 @media (min-width:600px) and (max-width:899px){
  .ainaa-cs .cflow>.phw{flex-basis:calc(50% - 8px)}
 }
+
+/* ===== phone layout fixes (QA Dec 2026): later desktop rules were overriding the small-screen ones ===== */
+@media (max-width:760px){
+  .ainaa-cs .panel{padding:64px 20px 72px!important}
+  .ainaa-cs .panel *{max-width:100%}
+  .ainaa-cs .panel .journey .jgrid,.ainaa-cs .panel .journey .jgrid *{max-width:none}
+  /* cover: stack everything in reading order */
+  .ainaa-cs .cover .mag{padding:20px 20px 36px!important;gap:22px!important}
+  .ainaa-cs .cover .mleft,.ainaa-cs .cover .mright,.ainaa-cs .cover .mfoot{position:static!important;inset:auto!important;width:auto!important;margin:0!important;transform:none!important;padding-left:0!important;padding-right:0!important}
+  .ainaa-cs .cover .mleft h1{font-size:clamp(46px,14vw,64px)!important;line-height:.95!important}
+  .ainaa-cs .cover .arch{position:relative!important;inset:auto!important;width:100%!important;margin:0 auto!important;transform:none!important;left:auto!important;right:auto!important}
+  .ainaa-cs .cover .arch img{width:100%!important;height:auto!important;position:static!important;transform:none!important;left:auto!important}
+  .ainaa-cs .cover .stamp{width:96px!important;height:96px!important;right:16px!important;left:auto!important}
+  .ainaa-cs .cover .mfoot{flex-wrap:wrap!important;gap:8px 14px!important}
+  .ainaa-cs .cover .mright li{gap:14px!important}
+  /* intro spread: picture on top, text below */
+  .ainaa-cs .spread{grid-template-columns:1fr!important;gap:26px!important}
+  .ainaa-cs .spread .solo{width:100%!important}
+  .ainaa-cs .spread .solo img{width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover}
+  .ainaa-cs .sp-text h2{font-size:clamp(34px,10vw,46px)!important;line-height:1.05!important}
+  .ainaa-cs .facts4{grid-template-columns:1fr 1fr!important;gap:16px 18px!important}
+  .ainaa-cs .facts4 b{font-size:clamp(30px,9vw,40px)!important}
+  .ainaa-cs .rolebox{grid-template-columns:1fr 1fr!important}
+  .ainaa-cs .rolebox>div{padding:14px 12px!important}
+  /* fix headers: number + title, then the before/after ribbon on its own row */
+  .ainaa-cs .ghead{grid-template-columns:auto minmax(0,1fr)!important;gap:10px 16px!important}
+  .ainaa-cs .ghead .gtt h2{font-size:clamp(30px,9vw,40px)!important;line-height:1.05!important}
+  .ainaa-cs .ghead .mrib{grid-column:1/-1!important;justify-self:start!important;width:100%!important;grid-template-columns:auto 32px auto!important;justify-content:start!important;gap:8px!important;margin-top:6px!important}
+  .ainaa-cs .ghead .mrib .mside{flex-wrap:wrap!important;gap:6px 8px!important;width:auto!important;min-width:0!important}
+  .ainaa-cs .ghead .mrib .mu{position:static!important;grid-column:1/-1!important;width:auto!important;margin-top:2px!important;text-align:left!important}
+  /* three-phone flows: swipe sideways instead of spilling off screen */
+  .ainaa-cs .cflow{overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;justify-content:flex-start!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 20px 14px!important;margin:0 -20px!important;max-width:none!important;width:auto!important;gap:16px!important;scrollbar-width:none}
+  .ainaa-cs .cflow::-webkit-scrollbar{display:none}
+  .ainaa-cs .cflow>*{flex:0 0 auto!important;scroll-snap-align:center}
+  /* journey header: title, then the task card */
+  .ainaa-cs .jhead{flex-direction:column!important;align-items:flex-start!important;gap:18px!important}
+  .ainaa-cs .jhead .task{width:100%!important;max-width:100%!important}
+  .ainaa-cs .jhead .task figcaption{min-width:0!important}
+  .ainaa-cs .metarow{grid-template-columns:auto auto 1fr!important}
+  .ainaa-cs .nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  .ainaa-cs .nums>div{padding:18px 12px!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-width:0!important}
+  .ainaa-cs .nums>div span{min-width:0!important}
+}
