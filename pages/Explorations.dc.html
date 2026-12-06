@@ -975,7 +975,7 @@ class Component extends DCLogic {
     this.state = { ig0: 0, ig1: 0, ig2: 0, tk: 0, cmpA: 50, cmpB: 50, light: -1, view: (typeof window !== 'undefined' && window.innerWidth < 820) ? 'index' : 'canvas', ic: 'all' };
     this.toCanvas = () => { if (this.state.view !== 'canvas') this.setState({ view: 'canvas' }, () => this.cvRefit && this.cvRefit()); };
     this.toIndex = () => { if (this.state.view !== 'index') { this.setState({ view: 'index' }); window.scrollTo(0, 0); } };
-    this.LS = () => this.state.view === 'index' ? this.ixList().filter(i => !i.href) : this.ALL;
+    this.LS = () => this.state.view === 'index' ? this.ixList().filter(i => !i.href && !i.pv) : this.ALL;
     this.bgClose = (e) => { if (e && e.target === e.currentTarget) this.close(); };
     this.setRoot = (el) => { this.root = el; };
     this.close = (e) => { if (e) e.stopPropagation(); this.setState({ light: -1 }); };
@@ -1376,6 +1376,17 @@ class Component extends DCLogic {
       frm: { kind: 'book', title: 'My Big Farm Animals Coloring Book', meta: 'Wonder Books · activity book · US Letter · 50 pages (preview)', ratio: ar('frm_2.webp'), pages: pg('frm_', rng(1, 22).concat([49, 50])) }
     };
     SOC.forEach((c, i) => { this.PROJ['soc' + i] = { kind: 'gallery', title: c.title, meta: c.meta, ratio: c.ratio === '1/1' ? 1 : 1.25, pages: c.items.map(x => x.src) }; });
+    // Index view: one row per project (the Canvas shows a project once, so the Index does too); a row opens the same project viewer
+    const asProj = (it, key, tool) => { it.pv = key; it.ixTitle = this.PROJ[key].title; it.ixTool = tool; it.noIx = false; };
+    const hide = (list) => list.forEach(x => { x.noIx = true; });
+    asProj(micI[0].f, 'micron', 'Packaging · 11 labels'); hide(micI.slice(1).map(x => x.f));
+    asProj(tkI[1], 'tiko', 'Picture book · 44 pages'); hide(Object.keys(tkI).filter(n => +n !== 1).map(n => tkI[n]));
+    asProj(cvI[0], 'jungle', 'Colouring book'); hide([cvI[1], cvI[4]]);
+    asProj(cvI[2], 'sea', 'Colouring book'); hide([cvI[3], cvI[5]]);
+    asProj(nbI[0], 'jga', 'Colouring book · 50 pages'); asProj(nbI[1], 'frm', 'Colouring book · 50 pages');
+    asProj(nlI[0], 'nlsiu', 'Prospectus · 14 pages'); hide(nlI.slice(1));
+    asProj(bcI, 'bcard', 'Business card · 5 views');
+    SOC.forEach((c, i) => { asProj(c.items[0], 'soc' + i, 'Instagram · ' + c.items.length + (c.ratio === '1/1' ? ' posts' : ' slides')); hide(c.items.slice(1)); });
     const spp = (pre, pairs) => pairs.map(p => [PI(pre + p[0] + '.webp'), PI(pre + p[1] + '.webp')]);
     const T = [];
     const idx = (it) => this.ALL.indexOf(it);
@@ -1392,6 +1403,8 @@ class Component extends DCLogic {
     T.push({ t: 'soc', c: 1, ar: 1, pv: 'soc2', title: SOC[2].title, meta: SOC[2].meta, sl: SOC[2].items.map(x => x.src) });
     const gBy = (k) => GI.find(g => g.src.indexOf(k) > -1);
     const gAn = gBy('g_animalia'), gSt = gBy('g_style'), gFa = gBy('g_fashion');
+    this.PROJ.styleup = { kind: 'gallery', title: 'Style / Up — fashion magazine', meta: 'InDesign · Editorial spread · 2 pages', ratio: ar(gSt.src), pages: [gSt.src, gFa.src] };
+    asProj(gSt, 'styleup', 'Magazine · 2 pages'); hide([gFa]);
     const special = { g_animalia: () => T.push({ t: 'ency', c: 2, ar: .72, oi: idx(gAn), title: 'Kingdom Animalia', meta: 'Animal encyclopedia · inside spread', src: gAn.src, r: ar(gAn.src) }),
       g_style: () => T.push({ t: 'mag', c: 2, ar: .5, oi: idx(gSt), title: 'Style / Up — fashion magazine', meta: 'InDesign · Editorial spread', r: ar(gSt.src) * 1, sp: [[gSt.src, gFa.src]], one: true }), g_fashion: () => {} };
     GI.forEach((g, gi) => { const k = (g.src.match(/g_(animalia|style|fashion)/) || [])[0];
@@ -1421,7 +1434,7 @@ class Component extends DCLogic {
       view: this.state.view, isCanvas: this.state.view === 'canvas' ? 'true' : 'false', isIndex: this.state.view === 'index' ? 'true' : 'false', toCanvas: this.toCanvas, toIndex: this.toIndex,
       nAll: this.ALL.filter(i => !i.noIx).length + this.UX.length, nG: pad(GI.length), nS: pad(SI.length), nM: pad(MI.length),
       gItems: wrap(GI.filter(g => !/^poster/i.test(g.tag))), sItems: wrap(SI), mItems: wrap(MI), gmItems: wrap(GM),
-      ixItems: IX.map((it, k) => ({ ...it, num: pad(k + 1), cat: it.catL, open: it.href ? () => { window.location.href = it.href; } : openAt(it) })),
+      ixItems: IX.map((it, k) => ({ ...it, num: pad(k + 1), cat: it.catL, title: it.ixTitle || it.title, tool: it.ixTool || it.tool, open: it.href ? () => { window.location.href = it.href; } : it.pv ? () => this.openPV(it.pv) : openAt(it) })),
       uxItems: this.UX.map((u, k) => ({ ...u, cls: k === 0 ? 'ux-wide' : '' })), nUX: pad(this.UX.length),
       ixFilters: icDefs.map(d => ({ label: d[1], count: d[2], on: ic === d[0] ? 'true' : 'false', pick: () => this.setState({ ic: d[0], light: -1 }) })),
       lightOpen: !!cur, light: cur ? { src: cur.isImg ? HD(cur.src) : cur.src, poster: cur.poster, title: cur.title, tag: cur.tag, isVid: cur.isVid, isImg: cur.isImg, pos: (L + 1) + ' / ' + LS.length, frame: ({graphic:'Graphic design',sim:'Simulations',model:'3D models',game:'Unity games'})[cur.cat], kind: cur.tag.split(' · ').slice(1).join(' · ') || cur.catL, tool: cur.tool, fmt: cur.isVid ? 'Video · MP4' : 'Image', icon: cur.isVid ? '▶' : '#' } : { src: '', poster: '', title: '', tag: '', isVid: false, isImg: false, pos: '', frame: '', kind: '', tool: '', fmt: '', icon: '' },
