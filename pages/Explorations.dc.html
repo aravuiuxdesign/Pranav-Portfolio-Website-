@@ -753,6 +753,25 @@ html[data-theme="dark"] .pw-f{box-shadow:0 0 0 1px rgba(255,255,255,.06)}
 .pv-nm{margin:10px 0 0;font-size:22px;font-weight:500;letter-spacing:-.02em}
 .pv-one{height:100%;max-height:calc(100vh - 230px);aspect-ratio:1/var(--r);max-width:calc(100vw - 40px);display:flex;align-items:center;justify-content:center}
 .pv-one img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9);animation:pvin .45s cubic-bezier(.22,1,.36,1)}
+/* mobile book: one page at a time, real page turn around the spine */
+.mb{position:relative;perspective:2200px;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mb-under{position:absolute;inset:0;border-radius:3px 8px 8px 3px;background:#E9E6DE;transform:translate(5px,5px);box-shadow:0 30px 50px -20px rgba(0,0,0,.8)}
+.mb-pg{position:absolute;inset:0;transform-origin:0 50%;transition:transform .9s cubic-bezier(.45,.05,.2,1);-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:3px 8px 8px 3px;overflow:hidden;background:#FFF;will-change:transform}
+.mb-pg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.mb-pg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:16px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0));pointer-events:none}
+.mb-sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.45));opacity:0;transition:opacity .9s cubic-bezier(.45,.05,.2,1);pointer-events:none}
+.mb-pg.gone{transform:rotateY(-180deg)}
+.mb-pg.gone .mb-sh{opacity:1}
+.mb-hint{margin-top:14px;font:500 11.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#A4ABBE;text-align:center;transition:opacity .4s}
+@media (max-width:760px){
+  .pv-h{gap:10px;padding:16px 16px 10px}
+  .pv-h b{font-size:17px;line-height:1.2}
+  .pv-h span{font-size:10.5px;line-height:1.4}
+  .pv-c{white-space:nowrap;flex:none;padding:6px 10px}
+  .pv-x{width:42px;height:42px}
+  .pv-f{gap:10px;padding:12px 12px 20px}
+  .pv-th{max-width:calc(100vw - 130px)}
+}
 @keyframes pvin{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @media (max-width:760px){.pv-h{padding:14px 16px}.pv-h b{font-size:16px}.pv-duo{gap:12px}.pv-th button{width:40px;height:50px}.pv-b{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.lf,.fb{transition:none}}
@@ -1160,7 +1179,7 @@ class Component extends DCLogic {
   }
   openPV(id){
     const P = this.PROJ && this.PROJ[id]; if (!P || this._pvEl) return;
-    let kind = P.kind; if ((kind === 'book' || kind === 'mag') && window.innerWidth < 760) kind = 'gallery';
+    let kind = P.kind; if ((kind === 'book' || kind === 'mag') && window.innerWidth < 760) kind = 'mbook';
     const e = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const I = (d) => '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const m = document.createElement('div'); m.className = 'pv pv-' + kind + (P.hard ? ' pv-hard' : ''); m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', P.title);
@@ -1193,6 +1212,31 @@ class Component extends DCLogic {
       book.addEventListener('click', (ev) => { const r = book.getBoundingClientRect(); go(ev.clientX > r.left + r.width / 2 ? 1 : -1); });
       book.addEventListener('mousemove', (ev) => { const r = book.getBoundingClientRect(); const right = ev.clientX > r.left + r.width / 2; leaves.forEach(l => l.classList.remove('peek', 'peekb')); if (right && leaves[cur]) leaves[cur].classList.add('peek'); else if (!right && leaves[cur - 1]) leaves[cur - 1].classList.add('peekb'); });
       book.addEventListener('mouseleave', () => leaves.forEach(l => l.classList.remove('peek', 'peekb')));
+      draw();
+    } else if (kind === 'mbook') {
+      const pages = P.pages, n = pages.length, vw = window.innerWidth, vh = window.innerHeight;
+      const pw = Math.min(vw - 40, (vh - 300) / P.ratio), ph = pw * P.ratio;
+      const wrap = document.createElement('div');
+      const bk = document.createElement('div'); bk.className = 'mb'; bk.style.width = pw + 'px'; bk.style.height = ph + 'px';
+      bk.innerHTML = '<div class="mb-under"></div>' + pages.map((src, k) => '<div class="mb-pg" data-k="' + k + '"><img src="' + e(src) + '" alt="' + e(P.title) + ' page ' + (k + 1) + '" draggable="false" loading="' + (k < 3 ? 'eager' : 'lazy') + '"><i class="mb-sh"></i></div>').join('');
+      const hint = document.createElement('p'); hint.className = 'mb-hint'; hint.textContent = 'Swipe or tap to turn the page';
+      wrap.appendChild(bk); wrap.appendChild(hint); stage.appendChild(wrap);
+      const pgs = [...bk.querySelectorAll('.mb-pg')]; let cur = 0;
+      th.innerHTML = pages.map((src, k) => '<button type="button" data-k="' + k + '" aria-label="Page ' + (k + 1) + '"><img src="' + e(src) + '" alt="" loading="lazy"></button>').join('');
+      const draw = () => {
+        pgs.forEach((pg, k) => { const f = k < cur; pg.classList.toggle('gone', f); pg.style.zIndex = f ? n + k : n - k; });
+        cnt.textContent = cur === 0 ? 'Cover' : cur === n - 1 ? 'Back cover' : String(cur + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+        th.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur));
+        const ab = th.querySelector('.on'); if (ab) ab.scrollIntoView({ block: 'nearest', inline: 'center' });
+        if (cur > 0) hint.style.opacity = '0';
+      };
+      go = (d) => { const nn = Math.max(0, Math.min(n - 1, cur + d)); if (nn === cur) return; cur = nn; draw(); };
+      th.addEventListener('click', (ev) => { const b = ev.target.closest('[data-k]'); if (b) { cur = +b.dataset.k; draw(); } });
+      let sx = null, sy = 0, swiped = false;
+      bk.addEventListener('touchstart', (ev) => { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; swiped = false; }, { passive: true });
+      bk.addEventListener('touchend', (ev) => { if (sx == null) return; const dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy; sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; go(dx < 0 ? 1 : -1); } }, { passive: true });
+      bk.addEventListener('click', (ev) => { ev.stopPropagation(); if (swiped) { swiped = false; return; } const r = bk.getBoundingClientRect(); go(ev.clientX > r.left + r.width * 0.35 ? 1 : -1); });
       draw();
     } else {
       const HDf = this.HD || ((x) => x); const pair = kind === 'pair'; const items = pair ? P.items : P.pages.map(s => ({ s }));
