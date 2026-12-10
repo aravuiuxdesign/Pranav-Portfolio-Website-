@@ -674,6 +674,7 @@ body{background:#ECEEF3!important}
 .worksec .wk:hover .ttl::before{width:1.25em;opacity:1;transform:none}
 .worksec .wk:hover .ttl{color:#0B0D14!important}
 .worksec .wk .im{transition:scale 1.4s cubic-bezier(.16,1,.3,1),opacity .3s!important}
+@media (min-width:761px){.grid2>.wk:last-child:nth-child(odd){grid-column:1/-1}.grid2>.wk:last-child:nth-child(odd) .frame{aspect-ratio:21/9!important}}
 .worksec .wk:focus-visible{outline:2px solid #2D5BFF;outline-offset:6px;border-radius:16px!important}
 .gl-on .reel .rtxt{opacity:calc(.15 + var(--sc,0) * .85)}
 .gl-on .reel .rtxt{text-shadow:0 4px 30px rgba(0,0,0,calc(var(--sc,0) * .35))}
@@ -1387,7 +1388,7 @@ html[data-theme="dark"] .hx-sw p{color:#8B92A7!important}
 <!-- WORK -->
 <section id="work" class="worksec" style="padding: clamp(96px, 9vw, 200px) clamp(20px, 5vw, 120px) clamp(80px, 8vw, 160px)">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: clamp(40px, 4vw, 80px)">
-<div><p class="rv" style="margin: 0 0 22px"><span class="eyebrow"><b>03</b>Selected work · 08 projects</span></p><h2 class="rv h-lg" style="margin: 0">Featured <span class="it" style="color: #2D5BFF">work.</span></h2></div>
+<div><p class="rv" style="margin: 0 0 22px"><span class="eyebrow"><b>03</b>Selected work · 09 projects</span></p><h2 class="rv h-lg" style="margin: 0">Featured <span class="it" style="color: #2D5BFF">work.</span></h2></div>
 <p class="rv" style="margin: 14px 0 0; width: clamp(220px, 15vw, 300px); font-size: 12px; line-height: 1.35; text-transform: uppercase; letter-spacing: 0.01em">A selection of UI/UX and product design case studies, from research to final interface.</p>
 </div>
 <div class="grid2">
@@ -1858,7 +1859,7 @@ class Component extends DCLogic {
     })();
     const q = (s) => this.root.querySelector(s);
     const pt = q('[data-pt]'), lbl = q('[data-ptl]');
-    const L = { 'Main': 'Home', 'About': 'About', 'Explorations': 'Projects', 'Case-Augle': 'Augle AI', 'Case-Hotel': 'Q100', 'Case-PawssibleApp': 'Pawssible App', 'Case-Ainaa': 'Ainaa', 'Case-StudyPal': 'StudyPal', 'Case-Parallel': 'Parallel', 'Case-NomNom': 'Nom Nom', 'Case-Pawssible': 'Pawssible' };
+    const L = { 'Main': 'Home', 'About': 'About', 'Explorations': 'Projects', 'Case-Augle': 'Augle AI', 'Case-Hotel': 'Q100', 'Case-PawssibleApp': 'Pawssible App', 'Case-Ainaa': 'Ainaa', 'Case-StudyPal': 'StudyPal', 'Case-Parallel': 'Parallel', 'Case-NomNom': 'Nom Nom', 'Case-Pawssible': 'Pawssible', 'Case-TestDevelopers': 'Test Developers' };
     
     this.root.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href$=".dc.html"]');
@@ -2376,7 +2377,8 @@ class Component extends DCLogic {
         { num: '05', href: 'Case-StudyPal.dc.html', cat: 'EdTech', desc: 'AI tutoring, study scheduling, doubt solving and progress tracking in one place.', title: 'StudyPal', tags: 'EdTech • AI product • App & web design', img: '../assets/covers/studypal.webp', alt: 'StudyPal website shown on a laptop' },
         { num: '06', href: 'Case-Ainaa.dc.html', cat: 'UX case study · AI fashion', desc: 'Independent UX redesign of an AI fashion stylist: research, 11 problems, 14 before/after fixes.', title: 'AINAA — Beyond Search', tags: 'UX research • Product design • Before/after', img: '../assets/site/ainaa_card.webp', alt: 'AINAA Beyond Search case study cover: magazine layout with a bride in a pink lehenga' },
         { num: '07', href: 'Case-Pawssible.dc.html', cat: 'Website', desc: 'A foundation website that helps people adopt, volunteer and support its work.', title: 'Pawssible', tags: 'Website design • IA • Campaign graphics', img: '../assets/covers/pawssible-web.webp', alt: 'Pawssible foundation website on a laptop' },
-        { num: '08', href: 'Case-PawssibleApp.dc.html', cat: 'Mobile app · Adoption', desc: 'An adoption app for discovering pets, posting rescue appeals and following every enquiry to a happy ending.', title: 'Pawssible — Adoption App', tags: 'UX research • App UI • Design system • 60 screens', img: '../assets/covers/pawssible-app.webp', alt: 'Pawssible adoption app cover: a woman holding a cat with the Pawssible logo' }
+        { num: '08', href: 'Case-PawssibleApp.dc.html', cat: 'Mobile app · Adoption', desc: 'An adoption app for discovering pets, posting rescue appeals and following every enquiry to a happy ending.', title: 'Pawssible — Adoption App', tags: 'UX research • App UI • Design system • 60 screens', img: '../assets/covers/pawssible-app.webp', alt: 'Pawssible adoption app cover: a woman holding a cat with the Pawssible logo' },
+        { num: '09', href: 'Case-TestDevelopers.dc.html', cat: 'Website · Real estate', desc: 'A real estate homepage that builds trust, shows projects by status and turns visitors into site visits.', title: 'Test Developers — Real Estate Homepage', tags: 'UX strategy • Web UI • Design system • Responsive', img: '../assets/covers/testdev.webp', alt: 'Test Developers real estate homepage on desktop and mobile, with an apartment building at dusk' }
       ],
       strip: [
         I('../assets/explorations/g_mango.webp', 'Mango: juice website', 'Figma · Web design', 'clamp(300px, 34vw, 520px)', '16 / 11'),

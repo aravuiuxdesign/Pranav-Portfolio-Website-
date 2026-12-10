@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test Developers — Real Estate Homepage · UI/UX Case Study | Pranav Gadekar</title>
+<meta name="description" content="Test Developers: a real estate homepage that builds trust, shows projects by status and turns visitors into site visits. UI/UX case study by Pranav Gadekar.">
+<meta property="og:title" content="Test Developers — Real Estate Homepage · UI/UX Case Study">
+<meta property="og:description" content="A homepage that turns visitors into site visits. Case study by Pranav Gadekar.">
+<meta property="og:image" content="../assets/covers/testdev.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/work/testdev/testdev.css">
+<style>
+body{margin:0;background:#fff}
+.pf-root{width:100%;font-family:'Geist',system-ui,sans-serif}
+/* ===== page transition v2 ===== */
+.pt{position:fixed;inset:0;z-index:320;pointer-events:none;overflow:hidden}
+.pt-a,.pt-b{position:absolute;inset:0;transform:translateY(112%);will-change:transform}
+.pt-a{background:linear-gradient(135deg,#4F7BFF 0%,#2D5BFF 50%,#5B4BFF 100%)}
+.pt-b{background:#0B0D14;display:flex;align-items:center;justify-content:center}
+.pt-a::before,.pt-b::before,.pt-a::after,.pt-b::after{content:"";position:absolute;left:-15%;right:-15%;height:22vh;border-radius:50%;background:inherit}
+.pt-a::before,.pt-b::before{top:-11vh}
+.pt-a::after,.pt-b::after{bottom:-11vh}
+.pt-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;color:#FFF;opacity:0;transform:translateY(18px)}
+.pt-mark{width:10px;height:10px;background:#FFF;transform:translate(-15px,-25px);box-shadow:10px 0 #FFF,20px 0 #FFF,0 10px #FFF,30px 10px #FFF,0 20px #FFF,30px 20px #FFF,0 30px #FFF,10px 30px #FFF,20px 30px #FFF,0 40px #FFF,0 50px #FFF;margin-bottom:-30px}
+.pt-lbl{font-family:'Geist',system-ui,sans-serif;font-size:clamp(28px,3.2vw,54px);font-weight:400;letter-spacing:-.04em;line-height:1;margin-top:26px}
+.pt.out{pointer-events:auto}
+.pt.out .pt-a{animation:ptIn .8s cubic-bezier(.76,0,.24,1) forwards}
+.pt.out .pt-b{animation:ptIn .8s cubic-bezier(.76,0,.24,1) .1s forwards}
+.pt.out .pt-in{opacity:1;transform:none;transition:opacity .45s ease .5s,transform .7s cubic-bezier(.22,1,.36,1) .5s}
+@keyframes ptIn{from{transform:translateY(112%)}to{transform:translateY(0)}}
+.pt.arr .pt-a,.pt.arr .pt-b{transform:translateY(0)}
+.pt.arr .pt-in{opacity:1;transform:none;animation:ptFade .4s ease .2s forwards}
+.pt.arr .pt-b{animation:ptOut 1s cubic-bezier(.76,0,.24,1) .45s forwards}
+.pt.arr .pt-a{animation:ptOut 1s cubic-bezier(.76,0,.24,1) .58s forwards}
+@keyframes ptOut{to{transform:translateY(-112%)}}
+@keyframes ptFade{to{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.pt{display:none}}
+/* ===== v26 page transition = preloader style ===== */
+.pt{display:block!important}
+.pt-a{display:none!important}
+.pt-b{background:#000!important}
+.pt-a::before,.pt-b::before,.pt-a::after,.pt-b::after{display:none!important}
+.pt-in{display:none!important}
+.pt .ptx{display:grid;grid-template-columns:repeat(4,22px);grid-auto-rows:22px}
+.pt .ptx i{background:#FFF;opacity:0}
+.pt.out .ptx i,.pt.arr .ptx i{animation:ptpx .4s steps(1) forwards}
+@keyframes ptpx{to{opacity:1}}
+.pt .ptc{position:absolute;left:clamp(20px,3.4vw,48px);bottom:12px;color:#FFF;font:300 clamp(64px,10vw,150px)/1 'Geist',sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pt .ptn{position:absolute;right:clamp(20px,3.4vw,48px);bottom:28px;color:#FFF;font:500 12px 'Geist',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pt.out .pt-b{animation-duration:.75s!important;animation-delay:0s!important}
+.pt.arr .pt-b{animation-delay:.55s!important}
+/* unified case-study navigation */
+.csn{position:fixed;top:20px;left:0;right:0;z-index:95;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.csn-bar{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid #E6EAF2;box-shadow:0 14px 40px -18px rgba(11,13,20,.35);font-family:'Geist',system-ui,sans-serif;max-width:100%}
+.csn a{text-decoration:none}
+.csn-back{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#0B0D14;color:#FFF!important;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .25s}
+.csn-back svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.csn-back:hover{background:#2D5BFF}.csn-back:hover svg{transform:translateX(-3px)}
+.csn-div{width:1px;height:22px;background:#E1E5EE;margin:0 6px}
+.csn-logo{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;color:#0B0D14!important;font-weight:500;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.csn-logo svg{fill:currentColor}
+.csn-lsep{width:1px;height:18px;background:#D5DBE8}
+.csn-nl{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:500;color:#3A4052!important;white-space:nowrap;transition:background .25s}
+.csn-nl:hover{background:#F1F3F8}
+.csn-count{padding:0 10px;font:500 11.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B7186;white-space:nowrap}
+.csn .thm{position:static!important;margin:0 2px}
+.csn-cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:#2D5BFF;color:#FFF!important;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .25s}
+.csn-cta:hover{background:#1F47E0}
+html[data-theme="dark"] .csn-bar{background:rgba(20,23,36,.9);border-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .csn-back{background:#FFF;color:#07080D!important}
+html[data-theme="dark"] .csn-back:hover{background:#2D5BFF;color:#FFF!important}
+html[data-theme="dark"] .csn-div,html[data-theme="dark"] .csn-lsep{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .csn-logo{color:#F3F5FA!important}
+html[data-theme="dark"] .csn-nl{color:#A9B0C2!important}
+html[data-theme="dark"] .csn-nl:hover{background:#1A1E2C}
+html[data-theme="dark"] .csn-count{color:#8B92A7}
+@media (max-width:860px){.csn-lg{display:none}}
+@media (max-width:560px){.csn{top:12px}.csn-pt,.csn-lsep{display:none}.csn-logo{padding:0 10px}.csn-back{padding:0 14px 0 12px}.csn-cta{padding:0 16px}}
+.pf-end{padding:clamp(72px,8vw,140px) clamp(20px,5vw,112px);text-align:center;background:#F6F8FB;border-top:1px solid #E7EBF2;color:#0B0D14}
+.pf-end .pf-k{display:block;font:500 11.5px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5E6372}
+.pf-end h2{margin:16px auto 0;font-size:clamp(48px,7vw,124px);line-height:1;letter-spacing:-.04em;font-weight:400;color:#0B0D14}
+.pf-end h2 i{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#2D5BFF}
+.pf-end .pf-next{display:inline-flex;align-items:center;gap:12px;margin-top:32px;height:56px;padding:0 10px 0 26px;border-radius:999px;background:#0B0D14;color:#FFF;font:500 15px 'Geist',sans-serif;text-decoration:none;transition:background .3s}
+.pf-end .pf-next span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#FFF;color:#0B0D14}
+.pf-end .pf-next:hover{background:#2D5BFF}
+</style>
+</helmet>
+<div ref="{{setRoot}}" class="pf-root">
+<div class="pt arr" data-pt aria-hidden="true"><div class="pt-a"></div><div class="pt-b"><div class="pt-in"><span class="pt-mark"></span><span class="pt-lbl" data-ptl>Test Developers</span></div></div></div>
+<header class="csn"><nav class="csn-bar" aria-label="Case study navigation"><a href="Main.dc.html" class="csn-back" data-back aria-label="Back to where you were"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a><span class="csn-div" aria-hidden="true"></span><a href="Main.dc.html" class="csn-logo" aria-label="Pranav Gadekar portfolio, home"><svg width="13.6" height="20.4" viewBox="0 0 13.6 20.4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0.0" y="0.0" width="3.4" height="3.4"/><rect x="3.4" y="0.0" width="3.4" height="3.4"/><rect x="6.8" y="0.0" width="3.4" height="3.4"/><rect x="0.0" y="3.4" width="3.4" height="3.4"/><rect x="10.2" y="3.4" width="3.4" height="3.4"/><rect x="0.0" y="6.8" width="3.4" height="3.4"/><rect x="10.2" y="6.8" width="3.4" height="3.4"/><rect x="0.0" y="10.2" width="3.4" height="3.4"/><rect x="3.4" y="10.2" width="3.4" height="3.4"/><rect x="6.8" y="10.2" width="3.4" height="3.4"/><rect x="0.0" y="13.6" width="3.4" height="3.4"/><rect x="0.0" y="17.0" width="3.4" height="3.4"/></svg><span class="csn-lsep" aria-hidden="true"></span><span class="csn-pt">Portfolio</span></a><a href="Main.dc.html" class="csn-nl csn-lg" data-back>All work</a><span class="csn-count csn-lg">Case 09 / 09</span><a href="https://wa.me/918459347942" class="csn-cta">Let’s talk</a></nav></header>
+<main class="td" aria-label="Test Developers real estate homepage case study">
+
+<section class="hero">
+ <div class="w">
+  <span class="k">UI/UX case study · Real estate</span>
+  <h1>Test<span>Developers</span></h1>
+  <p class="sub">A real estate homepage that turns visitors into site visits.</p>
+  <div class="meta">
+   <div><small>Role</small><b>UI/UX Designer</b></div>
+   <div><small>Platform</small><b>Desktop + mobile web</b></div>
+   <div><small>Tool</small><b>Figma</b></div>
+   <div><small>Timebox</small><b>4–6 hours</b></div>
+   <div><small>Year</small><b>2026</b></div>
+  </div>
+  <a class="fbtn" href="https://www.figma.com/design/rYgcDQNnddy49KjZK1zngi" target="_blank" rel="noopener">View the Figma file <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ </div>
+ <div class="hero-shot rv"><img src="../assets/work/testdev/td_browser.webp" alt="Test Developers homepage hero in a browser: giant wordmark, an apartment building at dusk and a Book a Site Visit button" width="1415" height="918" loading="eager"></div>
+</section>
+
+<section class="sec">
+ <div class="w split">
+  <div class="rv">
+   <span class="k">01 · Overview</span>
+   <h2 class="h2">A homepage that turns visitors into site visits.</h2>
+   <p class="lede">Test Developers is a residential construction and redevelopment company. The brief: one high-fidelity desktop homepage that builds trust for an unknown brand, shows its projects clearly and makes booking a site visit effortless.</p>
+  </div>
+  <div class="facts rv">
+   <div class="fact"><small>Scope</small><b>1 homepage</b></div>
+   <div class="fact"><small>Canvas</small><b>1440 px</b></div>
+   <div class="fact"><small>Audience</small><b>Homebuyers</b></div>
+   <div class="fact"><small>Timebox</small><b>4–6 hours</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec dk">
+ <div class="w split">
+  <div class="rv">
+   <span class="k">02 · The problem</span>
+   <h2 class="h2">Buying a home is a big decision. Trust comes first.</h2>
+   <p class="lede">A first-time visitor has never heard of the company. Before they give a phone number, the page has to answer three questions fast.</p>
+  </div>
+  <div class="qs rv">
+   <div class="q"><i>?</i><div><b>Who are they?</b><span>An unknown brand needs instant credibility.</span></div></div>
+   <div class="q"><i>?</i><div><b>What can I buy?</b><span>Projects must be easy to scan by status.</span></div></div>
+   <div class="q"><i>?</i><div><b>How do I visit?</b><span>Booking a visit must take seconds.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec iv">
+ <div class="w">
+  <div class="rv"><span class="k">03 · Goals</span><h2 class="h2">Three jobs for one page.</h2></div>
+  <div class="jobs">
+   <div class="job rv"><em>01</em><b>Build trust</b><span>Brand, experience and engineering oversight.</span></div>
+   <div class="job rv"><em>02</em><b>Show projects</b><span>Status-led discovery: completed and under construction.</span></div>
+   <div class="job rv"><em>03</em><b>Drive enquiries</b><span>A site visit or a callback, from anywhere on the page.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w">
+  <div class="rv"><span class="k">04 · Users</span><h2 class="h2">Three audiences from the brief.</h2></div>
+  <div class="aud">
+   <div class="per rv"><span class="av">AB</span><h3>The apartment buyer</h3><dl><div><dt>Goal</dt><dd>Wants a ready or upcoming flat.</dd></div><div><dt class="pp">Pain point</dt><dd>Unclear status and floor plans.</dd></div></dl></div>
+   <div class="per rv"><span class="av">FA</span><h3>The family</h3><dl><div><dt>Goal</dt><dd>Wants a safe, practical home.</dd></div><div><dt class="pp">Pain point</dt><dd>Worried about build quality.</dd></div></dl></div>
+   <div class="per rv"><span class="av">HB</span><h3>The home builder</h3><dl><div><dt>Goal</dt><dd>Wants a house built on their own plot.</dd></div><div><dt class="pp">Pain point</dt><dd>Needs proof of custom work.</dd></div></dl></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec ig">
+ <div class="w">
+  <div class="rv"><span class="k">05 · User flow</span><h2 class="h2">From first look to first visit.</h2></div>
+  <div class="flow rv">
+   <div class="st"><small>Step 1</small><b>Lands on the homepage</b></div>
+   <div class="st"><small>Step 2</small><b>Sees brand and trust</b></div>
+   <div class="st"><small>Step 3</small><b>Explores projects</b></div>
+   <div class="st"><small>Step 4</small><b>Opens Project A</b></div>
+   <div class="st on"><small>Step 5</small><b>Books a site visit</b></div>
+   <div class="st on"><small>Step 6</small><b>Gets a callback</b></div>
+  </div>
+  <p class="note rv"><b>Shortcut:</b> “Book a Site Visit” is one click away from every section.</p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w">
+  <div class="rv"><span class="k">06 · Sitemap</span><h2 class="h2">Simple navigation, six destinations.</h2></div>
+  <div class="tree rv">
+   <span class="root">Home</span>
+   <div class="branches"><span>Projects</span><span>Flats &amp; Floor Plans</span><span>About</span><span>Gallery</span><span>Contact</span></div>
+   <div class="ctas"><span class="chip">+ Book a Site Visit</span><span class="chip b">+ Request a callback</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec iv">
+ <div class="w wire">
+  <div class="rv">
+   <span class="k">07 · Wireframe</span>
+   <h2 class="h2">Structure first, style later.</h2>
+   <p class="lede">A low-fidelity layout locked the section order and where each call to action sits, before any colour or imagery: hero, trust, projects, reasons, residences, enquiry, footer.</p>
+  </div>
+  <img class="rv" src="../assets/work/testdev/td_wire.webp" alt="Low-fidelity wireframe of the homepage with labelled sections from hero to footer" width="890" height="1020" loading="lazy">
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w">
+  <div class="rv"><span class="k">08 · Wireframe → UI</span><h2 class="h2">The same skeleton, brought to life.</h2></div>
+  <figure class="fig rv" style="margin-left:0;margin-right:0"><div class="scroll-x"><img src="../assets/work/testdev/td_wire2ui.webp" alt="Low-fidelity hero wireframe next to the final high-fidelity hero" width="1705" height="710" loading="lazy"></div></figure>
+  </div>
+</section>
+
+<section class="sec dk">
+ <div class="w wire">
+  <div class="rv">
+   <span class="k">09 · Concept</span>
+   <h2 class="h2">Homes in the blue hour.</h2>
+   <p class="lede">Twilight skies carry the indigo and magenta palette naturally. The colour comes from the photography, so the brand and the buildings feel like one thing: warm windows, calm evening, a place to come home to.</p>
+  </div>
+  <img class="rv" src="../assets/work/testdev/td_concept.webp" alt="Project A card with a tower under construction at dusk, next to indigo, magenta, pink and ivory swatches" width="860" height="890" loading="lazy" style="border-radius:20px">
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w">
+  <div class="rv"><span class="k">10 · Colour palette</span><h2 class="h2">Five colours, all AA.</h2><p class="lede">Every text pair was checked for contrast. Magenta is kept for actions, so the eye always finds the next step.</p></div>
+  <div class="pal">
+   <div class="sw rv" style="background:#282A7A"><b>Indigo</b><code>#282A7A</code><small>12.2:1 with white · AA</small></div>
+   <div class="sw rv" style="background:#A2288C"><b>Magenta</b><code>#A2288C</code><small>6.4:1 with white · AA</small></div>
+   <div class="sw rv" style="background:#11102A"><b>Deep ink</b><code>#11102A</code><small>18.6:1 with white · AA</small></div>
+   <div class="sw l rv" style="background:#F7F5F0"><b>Warm ivory</b><code>#F7F5F0</code><small>17.0:1 with ink · AA</small></div>
+   <div class="sw l rv" style="background:#FFFFFF"><b>White</b><code>#FFFFFF</code><small>Base surface · AA</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec iv">
+ <div class="w">
+  <div class="rv"><span class="k">11 · Typography</span><h2 class="h2">A wide display face and a friendly workhorse.</h2></div>
+  <div class="word rv" aria-hidden="true">TEST DEVELOPERS</div>
+  <div class="types">
+   <div class="ty rv"><span class="tag">Display</span><span class="spec">Unbounded</span><p>Headlines · Wordmark · Numbers</p><div class="sz">H1 <span>52</span> H2 <span>40</span> H3 <span>22</span></div></div>
+   <div class="ty rv"><span class="tag">Text &amp; UI</span><span class="spec">Manrope</span><p>Body · Buttons · Forms · Nav</p><div class="sz">Body <span>18</span> UI <span>15</span> Label <span>13</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w">
+  <div class="rv"><span class="k">12 · Components</span><h2 class="h2">A small kit that builds the whole page.</h2><p class="lede">Navigation, project cards with a status chip, trust metrics and a two-button CTA pair. Buttons come in five variants, status chips in two, form fields in three.</p></div>
+  <figure class="fig shadow rv" style="margin-left:0;margin-right:0"><img src="../assets/work/testdev/td_components.webp" alt="Component sheet: navigation bar, three project cards marked Completed, trust metrics and button pair" width="1695" height="860" loading="lazy"></figure>
+ </div>
+</section>
+
+<section class="sec iv">
+ <div class="w">
+  <div class="rv"><span class="k">13 · Final design</span><h2 class="h2">Section by section.</h2><p class="lede">Each block of the homepage answers one of the visitor’s questions, and each one ends with a way to take the next step.</p></div>
+  <div class="walk">
+   <div class="step">
+    <div class="txt rv"><span class="n">01 / Hero</span><h3>Thoughtfully built homes. A place to call your own.</h3><p>The giant wordmark does the brand work. The headline and two calls to action sit bottom-left, where the eye lands after the photo.</p><ul><li>Explore Projects and Book a Site Visit, side by side</li><li>Project A card shows what is being built right now</li><li>Every render is labelled as illustrative</li></ul></div>
+    <div class="shot rv"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/work/testdev/td_hero.webp" alt="Homepage hero section" width="1440" height="900" loading="lazy"></div>
+   </div>
+   <div class="step">
+    <div class="txt rv"><span class="n">02 / About &amp; trust</span><h3>Planned by architects. Overseen by engineers.</h3><p>The first answer to “who are they?”. Plain copy, three trust metrics and a real construction photo with an engineering supervision badge.</p><ul><li>8+ years · 8 completed projects · 70 homes handed over</li><li>Figures are marked as sample content, not invented claims</li></ul></div>
+    <div class="shot rv"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/work/testdev/td_about.webp" alt="About section with trust metrics and a construction site photo" width="1440" height="915" loading="lazy"></div>
+   </div>
+   <div class="step">
+    <div class="txt rv"><span class="n">03 / Featured projects</span><h3>Homes we have completed, and the one we are building now.</h3><p>Projects are filtered by status, the way buyers think. Project A gets a feature card with type, status, floor plans and its own Book a Site Visit button.</p><ul><li>Filter: All · Under construction · Completed</li><li>Status chips on every card</li></ul></div>
+    <div class="shot rv"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/work/testdev/td_projects.webp" alt="Featured projects section with Project A and three completed projects" width="1440" height="1488" loading="lazy"></div>
+   </div>
+   <div class="step">
+    <div class="txt rv"><span class="n">04 / Why choose us</span><h3>What you can expect from every home we build.</h3><p>No jargon and no surprises: six practical promises, then a nudge for people who prefer to see the quality in person.</p><ul><li>Engineering oversight · Clear payment stages · Established neighbourhoods</li><li>Practical layouts · Natural light · Ventilation</li></ul></div>
+    <div class="shot rv"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/work/testdev/td_why.webp" alt="Why choose us section with six feature cards on a dark background" width="1440" height="1164" loading="lazy"></div>
+   </div>
+   <div class="step">
+    <div class="txt rv"><span class="n">05 / Private residences</span><h3>Designed around your family.</h3><p>The third audience, people building on their own plot, gets its own section: individual houses, bungalows and architect-planned homes.</p></div>
+    <div class="shot rv"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/work/testdev/td_residences.webp" alt="Private residences section with a two-storey family house" width="1440" height="817" loading="lazy"></div>
+   </div>
+   <div class="step">
+    <div class="txt rv"><span class="n">06 / Enquiry</span><h3>Find a home that fits your next chapter.</h3><p>One short form with a Site visit / Callback switch. Three numbered steps say exactly what happens after you press the button.</p><ul><li>Only name, phone and project are required</li><li>Consent is explicit, and contact stays in working hours</li></ul></div>
+    <div class="shot rv"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/work/testdev/td_enquiry.webp" alt="Book a site visit section with the enquiry form" width="1440" height="900" loading="lazy"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec dk">
+ <div class="w">
+  <div class="rv"><span class="k">14 · Desktop &amp; mobile</span><h2 class="h2">The whole page, on every screen.</h2><p class="lede">Scroll through the full desktop homepage. On phones the same story stacks into one column, with Book a Site Visit as the first button.</p></div>
+  <div class="live">
+   <div class="rv"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><div class="scr" tabindex="0" aria-label="Full homepage, scrollable"><img src="../assets/work/testdev/td_home_full.webp" alt="The full Test Developers homepage from hero to footer" width="1440" height="6643" loading="lazy"></div></div><span class="hint">↕ Scroll inside the page</span></div>
+   <div class="ph rv"><img src="../assets/work/testdev/td_phone.webp" alt="Mobile version of the homepage hero" width="394" height="844" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w split">
+  <div class="rv">
+   <span class="k">15 · Outcome</span>
+   <h2 class="h2">Every requirement in the brief, delivered.</h2>
+  </div>
+  <div class="out rv">
+   <div><b>7</b><span>Homepage sections</span></div>
+   <div><b>6/8</b><span>Sections with an enquiry CTA</span></div>
+   <div><b>AA</b><span>Contrast on every text pair</span></div>
+   <div><b>4</b><span>Reusable components</span></div>
+   <div><b>0</b><span>Invented claims or prices</span></div>
+   <div><b>100%</b><span>Renders labelled</span></div>
+  </div>
+ </div>
+ <div class="w">
+  <div class="learn">
+   <div class="rv"><b>Trust before the ask</b><p>Credibility comes in the first two sections, so the enquiry form arrives when the visitor is ready.</p></div>
+   <div class="rv"><b>Status is the filter</b><p>Buyers think in “ready” or “coming soon”, so projects are sorted by status, not by name.</p></div>
+   <div class="rv"><b>Honest by design</b><p>Sample figures and AI renders are labelled on the page, so the design never promises what the company hasn’t built.</p></div>
+  </div>
+  <p class="disc rv">Disclosure: images are AI-generated with Figma AI and labelled illustrative. Designed with AI assistance (Claude). Fonts: Unbounded and Manrope. No templates.</p>
+ </div>
+</section>
+
+<section class="thx">
+ <div class="w"><span class="k" style="color:#E79BD6">Test Developers</span><h2 style="margin-top:24px">Thank you.</h2><p>Real estate homepage · UI/UX case study</p><a class="fbtn" style="margin-top:32px" href="https://www.figma.com/design/rYgcDQNnddy49KjZK1zngi" target="_blank" rel="noopener">View the Figma file <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</section>
+</main>
+<div class="pf-end"><span class="pf-k">Next project</span><h2>Augle <i>AI</i></h2><a class="pf-next" href="Case-Augle.dc.html">View case study <span aria-hidden="true">→</span></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.setRoot = (el) => { this.root = el; }; }
+  startTransitions(){
+    if (!this.root) return;
+    (() => { const pt = this.root.querySelector('[data-pt]'); if (!pt || pt._cnt) return; pt._cnt = 1;
+      const pb = pt.querySelector('.pt-b'); if (!pb) return;
+      const vis = [1,1,1,0, 1,0,0,1, 1,0,0,1, 1,1,1,0, 1,0,0,0, 1,0,0,0];
+      const g = document.createElement('div'); g.className = 'ptx'; let d = 0;
+      vis.forEach(v => { const i = document.createElement('i'); if (v) { i.style.animationDelay = (0.04 + d * 0.045).toFixed(3) + 's'; d++; } else i.style.visibility = 'hidden'; g.appendChild(i); });
+      const c = document.createElement('span'); c.className = 'ptc'; c.textContent = '000';
+      const nm = document.createElement('span'); nm.className = 'ptn'; nm.textContent = 'Loading';
+      pb.appendChild(g); pb.appendChild(c); pb.appendChild(nm);
+      const lb = pt.querySelector('[data-ptl]');
+      const run = (from, to, dur) => { const t0 = performance.now(); const st = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); c.textContent = String(Math.round(from + (to - from) * e)).padStart(3, '0'); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+      const restart = () => { g.querySelectorAll('i').forEach(i => { i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; }); };
+      const sync = () => { if (lb && lb.textContent) nm.textContent = lb.textContent; if (pt.classList.contains('out')) { restart(); run(0, 100, 880); } else if (pt.classList.contains('arr')) { run(72, 100, 500); } };
+      new MutationObserver(sync).observe(pt, { attributes: true, attributeFilter: ['class'] });
+      sync();
+    })();
+    const q = (s) => this.root.querySelector(s);
+    const pt = q('[data-pt]'), lbl = q('[data-ptl]');
+    const L = { 'Main': 'Home', 'About': 'About', 'Explorations': 'Projects', 'Case-Augle': 'Augle AI', 'Case-Hotel': 'Q100', 'Case-Ainaa': 'Ainaa', 'Case-StudyPal': 'StudyPal', 'Case-Parallel': 'Parallel', 'Case-NomNom': 'Nom Nom', 'Case-Pawssible': 'Pawssible', 'Case-PawssibleApp': 'Pawssible App', 'Case-TestDevelopers': 'Test Developers' };
+    window.__pgSeen = true;
+    this.root.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href$=".dc.html"]');
+      if (!a) return;
+      if (!pt || a.dataset.go) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault(); e.stopPropagation();
+      const k = (a.getAttribute('href') || '').replace(/^.*\//, '').replace('.dc.html', '');
+      if (lbl) lbl.textContent = L[k] || '';
+      pt.classList.remove('arr'); void pt.offsetWidth; pt.classList.add('out');
+      setTimeout(() => { a.dataset.go = '1'; a.click(); setTimeout(() => { delete a.dataset.go; pt.classList.remove('out'); }, 1500); }, 920);
+    }, true);
+  }
+  componentDidMount(){
+    this._sp = [];
+    { const root = document.querySelector('main.td');
+      if (root) { root.classList.add('td-js');
+        const check = () => { const vh = innerHeight; root.querySelectorAll('.rv:not(.on)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < vh * 0.94 && r.bottom > 0) el.classList.add('on'); }); };
+        let raf = 0; const sched = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); }); };
+        addEventListener('scroll', sched, { passive: true }); addEventListener('resize', sched); check();
+        const iv = setInterval(check, 500), t = setTimeout(() => clearInterval(iv), 8000);
+        this._sp.push(() => { removeEventListener('scroll', sched); removeEventListener('resize', sched); clearInterval(iv); clearTimeout(t); }); } }
+    this._backH = (e) => { const a = e.target.closest && e.target.closest('[data-back]'); if (!a) return;
+      if (/Explorations|projects/i.test(document.referrer || '') && history.length > 1) { e.preventDefault(); e.stopImmediatePropagation(); history.back(); return; }
+      const __b = 'Case-TestDevelopers.dc.html'; window.__backTo = __b; try { sessionStorage.setItem('pf_back', __b); } catch (err) {} };
+    document.addEventListener('click', this._backH, true);
+    if (!this.root) return;
+    this.startTransitions();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.06 });
+      this.root.querySelectorAll('.rv').forEach(el => this.io.observe(el));
+      this.vio = new IntersectionObserver((es) => es.forEach(e => { const v = e.target; v.muted = true; if (e.isIntersecting && !reduce) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: 0.2 });
+      this.root.querySelectorAll('video[data-auto]').forEach(v => { v.muted = true; this.vio.observe(v); });
+    } else this.root.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  }
+  componentWillUnmount(){ (this._sp || []).forEach(f => f()); document.removeEventListener('click', this._backH, true); [this.io, this.vio].forEach(o => o && o.disconnect()); }
+  renderVals(){ return {}; }
+}
+</script>
+</body>
+</html>
