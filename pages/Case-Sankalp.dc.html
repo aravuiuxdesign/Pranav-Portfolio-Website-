@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sankalp — Online Coaching Platform · UI/UX Case Study | Pranav Gadekar</title>
+<meta name="description" content="Sankalp: one app for coaching classes, schools and institutes, with separate experiences for owners, teachers, students and parents. UI/UX case study by Pranav Gadekar.">
+<meta property="og:title" content="Sankalp — Online Coaching Platform · UI/UX Case Study">
+<meta property="og:description" content="Sankalp: one app for coaching classes, schools and institutes, with separate experiences for owners, teachers, students and parents. UI/UX case study by Pranav Gadekar.">
+<meta property="og:image" content="../assets/covers/sankalp.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/work/cs2/cs2.css?v=1">
+<style>
+body{margin:0;background:#fff}
+.pf-root{width:100%;font-family:'Geist',system-ui,sans-serif}
+/* ===== page transition v2 ===== */
+.pt{position:fixed;inset:0;z-index:320;pointer-events:none;overflow:hidden}
+.pt-a,.pt-b{position:absolute;inset:0;transform:translateY(112%);will-change:transform}
+.pt-a{background:linear-gradient(135deg,#4F7BFF 0%,#2D5BFF 50%,#5B4BFF 100%)}
+.pt-b{background:#0B0D14;display:flex;align-items:center;justify-content:center}
+.pt-a::before,.pt-b::before,.pt-a::after,.pt-b::after{content:"";position:absolute;left:-15%;right:-15%;height:22vh;border-radius:50%;background:inherit}
+.pt-a::before,.pt-b::before{top:-11vh}
+.pt-a::after,.pt-b::after{bottom:-11vh}
+.pt-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;color:#FFF;opacity:0;transform:translateY(18px)}
+.pt-mark{width:10px;height:10px;background:#FFF;transform:translate(-15px,-25px);box-shadow:10px 0 #FFF,20px 0 #FFF,0 10px #FFF,30px 10px #FFF,0 20px #FFF,30px 20px #FFF,0 30px #FFF,10px 30px #FFF,20px 30px #FFF,0 40px #FFF,0 50px #FFF;margin-bottom:-30px}
+.pt-lbl{font-family:'Geist',system-ui,sans-serif;font-size:clamp(28px,3.2vw,54px);font-weight:400;letter-spacing:-.04em;line-height:1;margin-top:26px}
+.pt.out{pointer-events:auto}
+.pt.out .pt-a{animation:ptIn .8s cubic-bezier(.76,0,.24,1) forwards}
+.pt.out .pt-b{animation:ptIn .8s cubic-bezier(.76,0,.24,1) .1s forwards}
+.pt.out .pt-in{opacity:1;transform:none;transition:opacity .45s ease .5s,transform .7s cubic-bezier(.22,1,.36,1) .5s}
+@keyframes ptIn{from{transform:translateY(112%)}to{transform:translateY(0)}}
+.pt.arr .pt-a,.pt.arr .pt-b{transform:translateY(0)}
+.pt.arr .pt-in{opacity:1;transform:none;animation:ptFade .4s ease .2s forwards}
+.pt.arr .pt-b{animation:ptOut 1s cubic-bezier(.76,0,.24,1) .45s forwards}
+.pt.arr .pt-a{animation:ptOut 1s cubic-bezier(.76,0,.24,1) .58s forwards}
+@keyframes ptOut{to{transform:translateY(-112%)}}
+@keyframes ptFade{to{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.pt{display:none}}
+/* ===== v26 page transition = preloader style ===== */
+.pt{display:block!important}
+.pt-a{display:none!important}
+.pt-b{background:#000!important}
+.pt-a::before,.pt-b::before,.pt-a::after,.pt-b::after{display:none!important}
+.pt-in{display:none!important}
+.pt .ptx{display:grid;grid-template-columns:repeat(4,22px);grid-auto-rows:22px}
+.pt .ptx i{background:#FFF;opacity:0}
+.pt.out .ptx i,.pt.arr .ptx i{animation:ptpx .4s steps(1) forwards}
+@keyframes ptpx{to{opacity:1}}
+.pt .ptc{position:absolute;left:clamp(20px,3.4vw,48px);bottom:12px;color:#FFF;font:300 clamp(64px,10vw,150px)/1 'Geist',sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pt .ptn{position:absolute;right:clamp(20px,3.4vw,48px);bottom:28px;color:#FFF;font:500 12px 'Geist',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pt.out .pt-b{animation-duration:.75s!important;animation-delay:0s!important}
+.pt.arr .pt-b{animation-delay:.55s!important}
+/* unified case-study navigation */
+.csn{position:fixed;top:20px;left:0;right:0;z-index:95;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.csn-bar{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid #E6EAF2;box-shadow:0 14px 40px -18px rgba(11,13,20,.35);font-family:'Geist',system-ui,sans-serif;max-width:100%}
+.csn a{text-decoration:none}
+.csn-back{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#0B0D14;color:#FFF!important;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .25s}
+.csn-back svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.csn-back:hover{background:#2D5BFF}.csn-back:hover svg{transform:translateX(-3px)}
+.csn-div{width:1px;height:22px;background:#E1E5EE;margin:0 6px}
+.csn-logo{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 14px 0 10px;color:#0B0D14!important;font-weight:500;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+.csn-logo svg{fill:currentColor}
+.csn-lsep{width:1px;height:18px;background:#D5DBE8}
+.csn-nl{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:500;color:#3A4052!important;white-space:nowrap;transition:background .25s}
+.csn-nl:hover{background:#F1F3F8}
+.csn-count{padding:0 10px;font:500 11.5px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6B7186;white-space:nowrap}
+.csn .thm{position:static!important;margin:0 2px}
+.csn-cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:#2D5BFF;color:#FFF!important;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .25s}
+.csn-cta:hover{background:#1F47E0}
+html[data-theme="dark"] .csn-bar{background:rgba(20,23,36,.9);border-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .csn-back{background:#FFF;color:#07080D!important}
+html[data-theme="dark"] .csn-back:hover{background:#2D5BFF;color:#FFF!important}
+html[data-theme="dark"] .csn-div,html[data-theme="dark"] .csn-lsep{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .csn-logo{color:#F3F5FA!important}
+html[data-theme="dark"] .csn-nl{color:#A9B0C2!important}
+html[data-theme="dark"] .csn-nl:hover{background:#1A1E2C}
+html[data-theme="dark"] .csn-count{color:#8B92A7}
+@media (max-width:860px){.csn-lg{display:none}}
+@media (max-width:560px){.csn{top:12px}.csn-pt,.csn-lsep{display:none}.csn-logo{padding:0 10px}.csn-back{padding:0 14px 0 12px}.csn-cta{padding:0 16px}}
+.pf-end{padding:clamp(72px,8vw,140px) clamp(20px,5vw,112px);text-align:center;background:#F6F8FB;border-top:1px solid #E7EBF2;color:#0B0D14}
+.pf-end .pf-k{display:block;font:500 11.5px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5E6372}
+.pf-end h2{margin:16px auto 0;font-size:clamp(48px,7vw,124px);line-height:1;letter-spacing:-.04em;font-weight:400;color:#0B0D14}
+.pf-end h2 i{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#2D5BFF}
+.pf-end .pf-next{display:inline-flex;align-items:center;gap:12px;margin-top:32px;height:56px;padding:0 10px 0 26px;border-radius:999px;background:#0B0D14;color:#FFF;font:500 15px 'Geist',sans-serif;text-decoration:none;transition:background .3s}
+.pf-end .pf-next span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#FFF;color:#0B0D14}
+.pf-end .pf-next:hover{background:#2D5BFF}
+</style>
+</helmet>
+<div ref="{{setRoot}}" class="pf-root">
+<div class="pt arr" data-pt aria-hidden="true"><div class="pt-a"></div><div class="pt-b"><div class="pt-in"><span class="pt-mark"></span><span class="pt-lbl" data-ptl>Sankalp</span></div></div></div>
+<header class="csn"><nav class="csn-bar" aria-label="Case study navigation"><a href="Main.dc.html" class="csn-back" data-back aria-label="Back to where you were"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a><span class="csn-div" aria-hidden="true"></span><a href="Main.dc.html" class="csn-logo" aria-label="Pranav Gadekar portfolio, home"><svg width="13.6" height="20.4" viewBox="0 0 13.6 20.4" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0.0" y="0.0" width="3.4" height="3.4"/><rect x="3.4" y="0.0" width="3.4" height="3.4"/><rect x="6.8" y="0.0" width="3.4" height="3.4"/><rect x="0.0" y="3.4" width="3.4" height="3.4"/><rect x="10.2" y="3.4" width="3.4" height="3.4"/><rect x="0.0" y="6.8" width="3.4" height="3.4"/><rect x="10.2" y="6.8" width="3.4" height="3.4"/><rect x="0.0" y="10.2" width="3.4" height="3.4"/><rect x="3.4" y="10.2" width="3.4" height="3.4"/><rect x="6.8" y="10.2" width="3.4" height="3.4"/><rect x="0.0" y="13.6" width="3.4" height="3.4"/><rect x="0.0" y="17.0" width="3.4" height="3.4"/></svg><span class="csn-lsep" aria-hidden="true"></span><span class="csn-pt">Portfolio</span></a><a href="Main.dc.html" class="csn-nl csn-lg" data-back>All work</a><span class="csn-count csn-lg">Case 12 / 14</span><a href="https://wa.me/918459347942" class="csn-cta">Let’s talk</a></nav></header>
+<main class="c2" style="--btn:#FFFFFF;--btn-ink:#1B39E8;--ac:#1B39E8;--ac-ink:#FFFFFF;--tint:#ECEFFE;--hero-bg:#1B39E8;--hero-ink:#FFFFFF;--hero-mute:rgba(255,255,255,.72);--hero-glow:radial-gradient(50% 60% at 80% 30%,rgba(255,197,61,.35),transparent 65%),radial-gradient(60% 60% at 0% 100%,rgba(9,18,90,.55),transparent 70%)" aria-label="Sankalp case study">
+<header class="c2-hero">
+<div class="c2-copy">
+<span class="c2-kick rv">UI/UX case study · EdTech SaaS</span>
+<div class="c2-logo rv d1"><img src="../assets/work/sankalp/icon.webp" alt="Sankalp app icon"><span>Sankalp · coaching platform</span></div>
+<h1 class="c2-h1 rv d1">Sankalp<span class="it">.</span></h1>
+<p class="c2-tag rv d2">Everything a coaching class runs on, in one app: timetables, attendance, fees, tests and a personal study plan for every student.</p>
+<div class="c2-meta rv d3"><div><small>Role</small><b>Product designer &amp; builder</b></div><div><small>Users</small><b>Owner · teacher · student · parent</b></div><div><small>Languages</small><b>English · मराठी · हिंदी</b></div><div><small>Status</small><b>Live · 2026</b></div></div>
+<div class="c2-btns rv d4"><a class="c2-btn pri" href="https://coaching-classes-app.vercel.app" target="_blank" rel="noopener">Open the live app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="c2-btn sec" href="#screens">Meet the roles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+</div>
+<div class="c2-hv" aria-hidden="true"><img src="../assets/work/sankalp/ph_10.webp" alt="Students studying at a coaching class" style="inset:0;width:100%;height:100%;object-fit:cover;border-radius:32px;box-shadow:0 60px 100px -50px rgba(0,0,0,.6)"><div style="inset:0;border-radius:32px;background:linear-gradient(180deg,rgba(10,20,90,0) 30%,rgba(10,20,90,.65))"></div><div class="ph" style="left:5%;bottom:-8%;width:26%;z-index:2"><div class="scr"><img src="../assets/work/sankalp/m_o_home.webp" alt="Owner home"></div></div><div class="ph" style="left:37%;bottom:-14%;width:26%;z-index:3"><div class="scr"><img src="../assets/work/sankalp/m_s_learn.webp" alt="Student learn"></div></div><div class="ph" style="right:5%;bottom:-8%;width:26%;z-index:2"><div class="scr"><img src="../assets/work/sankalp/m_p_home.webp" alt="Parent home"></div></div><div class="c2-chip c2-float" style="left:6%;top:7%;z-index:4"><i>🎓</i><div>One app, four roles<small>Each person sees only their part</small></div></div></div>
+</header><section class="c2-sec soft"><div class="c2-w"><div class="c2-state"><span class="c2-k rv" style="justify-content:center">The idea</span><p class="rv d1">A coaching class runs on WhatsApp groups, registers and Excel sheets. <b>Sankalp puts the whole institute in one app</b>, and gives each person <span class="it">exactly the screen they need.</span></p></div></div></section><section class="c2-sec "><div class="c2-w"><div class="c2-head"><div class="rv"><span class="c2-k">01 · Overview</span><h2 class="c2-h2">One product for <b>every kind of place that teaches.</b></h2></div><div class="rv d1"><p class=c2-p>Sankalp works for coaching classes, schools, college departments and hobby groups. Each kind of place has its own words: a coaching class has batches, a school has sections and divisions.</p><p class=c2-p>It reuses the study ideas from my StudyPal concept, a weekly plan, a focus timer and two-minute notes, inside a product an institute can buy by subscription.</p></div></div><div class="c2-facts"><div class="c2-fact rv d0"><small>Roles</small><b>6 experiences</b><span>Business, owner, front desk, teacher, student, parent</span></div><div class="c2-fact rv d1"><small>Languages</small><b>3</b><span>English, Marathi and Hindi, chosen on the first screen</span></div><div class="c2-fact rv d2"><small>Owner tools</small><b>42 screens</b><span>From attendance and fees to report cards</span></div><div class="c2-fact rv d3"><small>Install</small><b>Works offline</b><span>Installs to the home screen and opens without internet</span></div></div></div></section><section class="c2-sec soft"><div class="c2-w"><div class="c2-head solo"><div class="rv"><span class="c2-k">02 · The problem</span><h2 class="c2-h2">Running a class is <b>a second full-time job.</b></h2></div></div><div class="c2-cards c4"><article class="c2-card rv d0"><span class="ic">📋</span><h3>Attendance on paper</h3><p>Registers get lost, and parents only hear about absences at the end of the month.</p></article><article class="c2-card rv d1"><span class="ic">₹</span><h3>Fees in a notebook</h3><p>Owners chase dues by memory and confirm UPI payments by scrolling a phone.</p></article><article class="c2-card rv d2"><span class="ic">💬</span><h3>Everything in WhatsApp</h3><p>Homework, notices and doubts sink in busy groups that nobody can search.</p></article><article class="c2-card rv d3"><span class="ic">📉</span><h3>Students fall behind quietly</h3><p>Missed classes and low scores are noticed only when it is too late to help.</p></article></div></div></section><section class="c2-sec " id="screens"><div class="c2-w"><div class="c2-head"><div class="rv"><span class="c2-k">03 · The roles</span><h2 class="c2-h2">Six people, <b>six focused apps in one.</b></h2></div><div class="rv d1"><p class=c2-p>Each role sees only its own tools. A teacher never sees a fee amount; the front desk never sees marks.</p></div></div><div class="c2-cards "><article class="c2-card rv d0"><span class="n">Owner</span><h3>Runs the institute</h3><p>Today by room, batches, timetable with clash checks, fees, reports and early warnings.</p></article><article class="c2-card rv d1"><span class="n">Teacher</span><h3>Teaches their batches</h3><p>Attendance, material, homework, tests and doubts, with no fee screens.</p></article><article class="c2-card rv d2"><span class="n">Student</span><h3>Learns and plans</h3><p>Lessons by subject and chapter, tests, homework and a plan that builds itself.</p></article><article class="c2-card rv d3"><span class="n">Parent</span><h3>Stays in the loop</h3><p>Today’s attendance, progress, fees by UPI and messages for linked children.</p></article><article class="c2-card rv d0"><span class="n">Front desk</span><h3>Handles the counter</h3><p>Admissions, enquiries, receipts, notices and ID cards.</p></article><article class="c2-card rv d1"><span class="n">Business</span><h3>Sells Sankalp</h3><p>Adds institutes, sets plans and prices, sees monthly income and trials.</p></article></div></div></section><section class="c2-sec tint"><div class="c2-w"><div class="c2-head solo"><div class="rv"><span class="c2-k">04 · One institute, four views</span><h2 class="c2-h2">The same morning, <b>seen by everyone.</b></h2></div></div><div class="c2-wall stag" style="--cols:4"><figure class="rv d0"><div class="ph"><div class="scr"><img src="../assets/work/sankalp/m_o_home.webp" alt="Owner home" loading="lazy" decoding="async"></div></div><figcaption class="cap">Owner<small>Classes still to finish today</small></figcaption></figure><figure class="rv d1"><div class="ph"><div class="scr"><img src="../assets/work/sankalp/m_t_home.webp" alt="Teacher home" loading="lazy" decoding="async"></div></div><figcaption class="cap">Teacher<small>Post material, set homework</small></figcaption></figure><figure class="rv d2"><div class="ph"><div class="scr"><img src="../assets/work/sankalp/m_s_home.webp" alt="Student home" loading="lazy" decoding="async"></div></div><figcaption class="cap">Student<small>In class today, two things due</small></figcaption></figure><figure class="rv d3"><div class="ph"><div class="scr"><img src="../assets/work/sankalp/m_p_home.webp" alt="Parent home" loading="lazy" decoding="async"></div></div><figcaption class="cap">Parent<small>Arav was in class today</small></figcaption></figure></div></div></section><section class="c2-sec "><div class="c2-w"><div class="c2-feat">
+<div class="rv"><span class="c2-k">05 · The owner’s day</span><h3>The whole institute, <span class="it">before 9 am.</span></h3><p class="c2-p">The owner’s home answers one question: what still needs doing today? Classes still to finish, UPI payments to confirm, leave requests and enquiries to call back.</p><p class="c2-p">The timetable spots clashes as you type and can fill a whole week for you. Attendance shows who came by batch and by day.</p><ul class="c2-pts"><li><span>Today by room, with what is running now</span></li><li><span>Timetable clash checks and auto-fill</span></li><li><span>Excel downloads for every list</span></li></ul></div>
+<div class="c2-fv rv d1" style="--panel:#ECEFFE"><div class="ph up"><div class="scr"><img src="../assets/work/sankalp/m_o_timetable.webp" alt="Timetable" loading="lazy" decoding="async"></div></div><div class="ph dn"><div class="scr"><img src="../assets/work/sankalp/m_o_attendance.webp" alt="Attendance" loading="lazy" decoding="async"></div></div></div>
+</div><div class="c2-feat flip">
+<div class="rv"><span class="c2-k">06 · Fees without chasing</span><h3>Every rupee, <span class="it">accounted for.</span></h3><p class="c2-p">Fees show what came in this month, what is still open and who is oldest due. UPI payments arrive as “to confirm”, so the owner checks the bank once and confirms in a tap.</p><p class="c2-p">Parents see their dues and pay by UPI from a QR code, with receipts generated as PDFs.</p><ul class="c2-pts"><li><span>Collected vs expected, at a glance</span></li><li><span>Remind every late payer at once</span></li><li><span>Receipts, report cards and ID cards as PDFs</span></li></ul></div>
+<div class="c2-fv rv d1" style="--panel:#FFF4D6"><div class="ph up"><div class="scr"><img src="../assets/work/sankalp/m_o_fees.webp" alt="Fees" loading="lazy" decoding="async"></div></div><div class="ph dn"><div class="scr"><img src="../assets/work/sankalp/m_p_fees.webp" alt="Parent fees" loading="lazy" decoding="async"></div></div></div>
+</div><div class="c2-feat">
+<div class="rv"><span class="c2-k">07 · Early warnings</span><h3>Catch a student <span class="it">before</span> they slip.</h3><p class="c2-p">Three plain checks flag students who are missing classes, scoring lower or not handing in homework. Each warning shows the reason, so the owner can speak to the parent with facts, not feelings.</p><p class="c2-p">No hidden score, no guesswork: just missed classes, falling marks and homework, side by side.</p><ul class="c2-pts"><li><span>Speak to them this week</span></li><li><span>Message the parent in one tap</span></li><li><span>Weekly update for every family</span></li></ul></div>
+<div class="c2-fv rv d1" style="--panel:#FDE8EC"><div class="ph big"><div class="scr"><img src="../assets/work/sankalp/m_o_watch.webp" alt="Early warnings" loading="lazy" decoding="async"></div></div></div>
+</div></div></section><section class="c2-sec soft"><div class="c2-w"><div class="c2-feat">
+<div class="rv"><span class="c2-k">08 · The student plan</span><h3>A plan that <span class="it">builds itself.</span></h3><p class="c2-p">The student never types a plan. It is worked out from homework, lectures, notes, tests and doubts, so “what should I do tonight?” always has an answer.</p><p class="c2-p">Only ticks, pushes and the daily target are saved. No streaks, fees or attendance on it: the plan is a calm place, not another scoreboard.</p><ul class="c2-pts"><li><span>Tonight’s tasks with time estimates</span></li><li><span>A focus timer for 15 to 60 minutes</span></li><li><span>Study Pal: weekly plan and two-minute notes</span></li></ul></div>
+<div class="c2-fv rv d1" style="--panel:#ECEFFE"><div class="ph up"><div class="scr"><img src="../assets/work/sankalp/m_s_plan.webp" alt="My plan" loading="lazy" decoding="async"></div></div><div class="ph dn"><div class="scr"><img src="../assets/work/sankalp/m_s_focus.webp" alt="Focus timer" loading="lazy" decoding="async"></div></div></div>
+</div><div class="c2-feat flip">
+<div class="rv"><span class="c2-k">09 · Learn, chapter by chapter</span><h3>Every book, <span class="it">in order.</span></h3><p class="c2-p">Lessons are arranged as subject, book part, chapter, then lecture, notes and practice. Progress, search and saved items make revision quick.</p><p class="c2-p">Teachers post videos, PDFs, links or key points. Sample lectures are read aloud by the phone’s own voice.</p><ul class="c2-pts"><li><span>Colour-coded subjects</span></li><li><span>Online tests that mark themselves</span></li><li><span>Doubts answered inside the chapter</span></li></ul></div>
+<div class="c2-fv rv d1" style="--panel:#E7F7EF"><div class="ph up"><div class="scr"><img src="../assets/work/sankalp/m_s_learn.webp" alt="Learn" loading="lazy" decoding="async"></div></div><div class="ph dn"><div class="scr"><img src="../assets/work/sankalp/m_s_tests.webp" alt="Tests" loading="lazy" decoding="async"></div></div></div>
+</div></div></section><section class="c2-sec "><div class="c2-w"><div class="c2-head"><div class="rv"><span class="c2-k">10 · On a big screen</span><h2 class="c2-h2">The same app, <b>at the front desk.</b></h2></div><div class="rv d1"><p class=c2-p>On a laptop the navigation moves to a sidebar and the timetable opens up into a full week.</p></div></div><div data-tabs><div class="c2-tabs rv" role="tablist"><button class="c2-tab" role="tab" aria-selected="true" data-tab="scon-0">Owner home</button><button class="c2-tab" role="tab" aria-selected="false" data-tab="scon-1">Timetable</button><button class="c2-tab" role="tab" aria-selected="false" data-tab="scon-2">Reports</button><button class="c2-tab" role="tab" aria-selected="false" data-tab="scon-3">Student learn</button><button class="c2-tab" role="tab" aria-selected="false" data-tab="scon-4">Business</button><button class="c2-tab" role="tab" aria-selected="false" data-tab="scon-5">Plans</button></div><div class="c2-panes rv d1"><div class="c2-pane on" id="scon-0" role="tabpanel"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>sankalp · Prabodhan Classes</span></div><img src="../assets/work/sankalp/d_o_home.webp" alt="Owner home on desktop"></div></div><div class="c2-pane" id="scon-1" role="tabpanel"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>sankalp · Prabodhan Classes</span></div><img src="../assets/work/sankalp/d_o_timetable.webp" alt="Timetable" loading="lazy" decoding="async"></div></div><div class="c2-pane" id="scon-2" role="tabpanel"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>sankalp · Prabodhan Classes</span></div><img src="../assets/work/sankalp/d_o_reports.webp" alt="Reports" loading="lazy" decoding="async"></div></div><div class="c2-pane" id="scon-3" role="tabpanel"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>sankalp · Prabodhan Classes</span></div><img src="../assets/work/sankalp/d_s_learn.webp" alt="Student learn" loading="lazy" decoding="async"></div></div><div class="c2-pane" id="scon-4" role="tabpanel"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>sankalp · Prabodhan Classes</span></div><img src="../assets/work/sankalp/d_hq_home.webp" alt="Business side" loading="lazy" decoding="async"></div></div><div class="c2-pane" id="scon-5" role="tabpanel"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>sankalp · Prabodhan Classes</span></div><img src="../assets/work/sankalp/d_hq_plans.webp" alt="Plans and prices" loading="lazy" decoding="async"></div></div></div></div></div></section><section class="c2-sec tint"><div class="c2-w"><div class="c2-head solo"><div class="rv"><span class="c2-k">11 · Built for India</span><h2 class="c2-h2">Three languages, <b>every kind of family.</b></h2></div></div><div class="c2-cards "><article class="c2-card rv d0"><span class="n">मराठी · हिंदी</span><h3>Language from the first screen</h3><p>All wording lives in one file, one line per phrase. Text people typed is left alone.</p></article><article class="c2-card rv d1"><span class="n">Siblings</span><h3>One parent app, many children</h3><p>Brothers and sisters in different batches are linked to one parent.</p></article><article class="c2-card rv d2"><span class="n">WhatsApp</span><h3>Messages ready to send</h3><p>Notices and reminders open WhatsApp with the message already written.</p></article></div><div class="c2-gal"><figure class="rv d0"><img src="../assets/work/sankalp/ph_11c.webp" alt="Students in a classroom" loading="lazy" decoding="async"><figcaption>Class 11 · Commerce</figcaption></figure><figure class="rv d1"><img src="../assets/work/sankalp/ph_8.webp" alt="Class 8 students" loading="lazy" decoding="async"><figcaption>Class 8</figcaption></figure><figure class="rv d2"><img src="../assets/work/sankalp/ph_11s.webp" alt="Science students" loading="lazy" decoding="async"><figcaption>Class 11 · Science</figcaption></figure><figure class="rv d3"><img src="../assets/work/sankalp/ph_12s.webp" alt="Class 12 students" loading="lazy" decoding="async"><figcaption>Class 12</figcaption></figure><figure class="rv d0"><img src="../assets/work/sankalp/ph_9.webp" alt="Class 9 students" loading="lazy" decoding="async"><figcaption>Class 9</figcaption></figure></div></div></section><section class="c2-sec soft"><div class="c2-w"><div class="c2-head solo"><div class="rv"><span class="c2-k">12 · Design system</span><h2 class="c2-h2">One confident blue, <b>sunny yellow for attention.</b></h2></div></div><div class="c2-pal" style="--pc:5"><div class="c2-sw rv d0" style="background:#1B39E8;color:#FFFFFF"><b>Sankalp blue</b><small>#1B39E8</small><span>Brand and primary actions</span></div><div class="c2-sw rv d1" style="background:#FFC53D;color:#14213D"><b>Sun</b><small>#FFC53D</small><span>Tests open, highlights</span></div><div class="c2-sw rv d2" style="background:#14213D;color:#FFFFFF"><b>Ink</b><small>#14213D</small><span>Text</span></div><div class="c2-sw rv d3" style="background:#F5F6FA;color:#14213D"><b>Paper</b><small>#F5F6FA</small><span>Background</span></div><div class="c2-sw rv d0" style="background:#FFFFFF;color:#14213D"><b>White</b><small>#FFFFFF</small><span>Cards</span></div></div><div class="c2-type"><div class="c2-spec rv"><div class="aa" style="font-family:'Figtree','Geist',sans-serif;font-weight:600">Aa</div><div class="nm" style="font-family:'Figtree','Geist',sans-serif">Figtree</div><div class="gl" style="font-family:'Figtree','Geist',sans-serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ₹ &amp; ? !</div><p class="c2-p" style="margin-top:18px;font-size:15px">Figtree, with a Devanagari companion font, so Marathi and Hindi sit as comfortably as English.</p></div><div class="c2-scale rv d1"><div><b style="font-family:'Figtree','Geist',sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em">Good morning, Ashwini</b><span>Display · 30</span></div><div><b style="font-family:'Figtree','Geist',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.02em">Class 10 · Morning</b><span>Title · 20</span></div><div><b style="font-family:'Figtree','Geist',sans-serif;font-size:15px;font-weight:500;letter-spacing:-.02em">6:30 to 8:30 AM · Room 3</b><span>Body · 15</span></div><div><b style="font-family:'Figtree','Geist',sans-serif;font-size:13px;font-weight:700;letter-spacing:-.02em">₹2.58 lakh</b><span>Figure · 13</span></div></div></div></div></section><section class="c2-sec "><div class="c2-w"><div class="c2-head solo"><div class="rv"><span class="c2-k">13 · How it is built</span><h2 class="c2-h2">Ready for a server, <b>useful without one.</b></h2></div></div><div class="c2-tech rv"><div><small>Front end</small><b>No build step</b><p>Open index.html and it runs. Plain JS modules for staff, learner, office and business screens.</p></div><div><small>Data</small><b>One object per institute</b><p>Every list maps to a database table with an institute id, ready for a shared backend.</p></div><div><small>Documents</small><b>PDF and Excel out</b><p>Receipts, report cards, ID cards and certificates as PDFs; every list to Excel.</p></div><div><small>Reminders</small><b>Calendar without keys</b><p>Google Calendar links and one .ics file for classes, tests, homework and fees.</p></div><div><small>Offline</small><b>Installable PWA</b><p>Manifest and service worker, so it opens without internet.</p></div><div><small>Quality</small><b>Automated checks</b><p>A script opens every screen and another uses the app by clicking.</p></div></div></div></section><section class="c2-sec soft"><div class="c2-w"><div class="c2-two"><div class="rv"><span class="c2-k">What I learned</span><ul class="c2-list"><li><span>01</span><div><b>Roles are the real IA.</b>Designing by person, not by feature, kept every screen short.</div></li><li><span>02</span><div><b>Hide numbers that hurt.</b>Keeping fees and attendance off the student plan made it a place students want to open.</div></li><li><span>03</span><div><b>Local words matter.</b>Batch, section, division: using each institute’s own words made it feel built for them.</div></li></ul></div><div class="rv d1"><span class="c2-k">What is next</span><ul class="c2-list"><li><span>01</span><div><b>A shared server.</b>Phone OTP sign-in and one database so every role sees the same data live.</div></li><li><span>02</span><div><b>Automatic payments.</b>Confirming UPI payments without a manual check.</div></li><li><span>03</span><div><b>Push notifications.</b>Reminders that arrive even when the app is closed.</div></li></ul></div></div></div></section><section class="c2-sec "><div class="c2-w"><div class="c2-live rv"><div><span class="c2-k" style="color:inherit;opacity:.8">Try it</span><h2>Take the tour.</h2><p>Open Sankalp, tap “See the tour”, or sign in as any sample person to see their app.</p><div class="c2-btns"><a class="c2-btn pri" href="https://coaching-classes-app.vercel.app" target="_blank" rel="noopener">Open Sankalp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div><span class="url">coaching-classes-app.vercel.app</span></div><div class="vis" aria-hidden="true"><div class="ph" style="left:8%;top:0;width:38%"><div class="scr"><img src="../assets/work/sankalp/m_gate.webp" alt="" loading="lazy" decoding="async"></div></div><div class="ph" style="right:6%;top:14%;width:38%"><div class="scr"><img src="../assets/work/sankalp/m_s_plan.webp" alt="" loading="lazy" decoding="async"></div></div></div></div></div></section>
+</main>
+<div class="pf-end"><span class="pf-k">Next project</span><h2>Hive</h2><a class="pf-next" href="Case-Hive.dc.html">View case study <span aria-hidden="true">→</span></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.setRoot = (el) => { this.root = el; }; }
+  startTransitions(){
+    if (!this.root) return;
+    (() => { const pt = this.root.querySelector('[data-pt]'); if (!pt || pt._cnt) return; pt._cnt = 1;
+      const pb = pt.querySelector('.pt-b'); if (!pb) return;
+      const vis = [1,1,1,0, 1,0,0,1, 1,0,0,1, 1,1,1,0, 1,0,0,0, 1,0,0,0];
+      const g = document.createElement('div'); g.className = 'ptx'; let d = 0;
+      vis.forEach(v => { const i = document.createElement('i'); if (v) { i.style.animationDelay = (0.04 + d * 0.045).toFixed(3) + 's'; d++; } else i.style.visibility = 'hidden'; g.appendChild(i); });
+      const c = document.createElement('span'); c.className = 'ptc'; c.textContent = '000';
+      const nm = document.createElement('span'); nm.className = 'ptn'; nm.textContent = 'Loading';
+      pb.appendChild(g); pb.appendChild(c); pb.appendChild(nm);
+      const lb = pt.querySelector('[data-ptl]');
+      const run = (from, to, dur) => { const t0 = performance.now(); const st = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); c.textContent = String(Math.round(from + (to - from) * e)).padStart(3, '0'); if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+      const restart = () => { g.querySelectorAll('i').forEach(i => { i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; }); };
+      const sync = () => { if (lb && lb.textContent) nm.textContent = lb.textContent; if (pt.classList.contains('out')) { restart(); run(0, 100, 880); } else if (pt.classList.contains('arr')) { run(72, 100, 500); } };
+      new MutationObserver(sync).observe(pt, { attributes: true, attributeFilter: ['class'] });
+      sync();
+    })();
+    const q = (s) => this.root.querySelector(s);
+    const pt = q('[data-pt]'), lbl = q('[data-ptl]');
+    const L = { 'Main': 'Home', 'About': 'About', 'Explorations': 'Projects', 'Case-Augle': 'Augle AI', 'Case-Hotel': 'Q100', 'Case-Ainaa': 'Ainaa', 'Case-StudyPal': 'StudyPal', 'Case-Parallel': 'Parallel', 'Case-NomNom': 'Nom Nom', 'Case-Pawssible': 'Pawssible', 'Case-PawssibleApp': 'Pawssible App', 'Case-TestDevelopers': 'Test Developers', 'Case-Kirana': 'Kirana Fresh', 'Case-Dineora': 'Dineora', 'Case-Sankalp': 'Sankalp', 'Case-Hive': 'Hive', 'Case-Sky': 'Sky', 'Case-Rio': 'Rio' };
+    window.__pgSeen = true;
+    this.root.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href$=".dc.html"]');
+      if (!a) return;
+      if (!pt || a.dataset.go) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault(); e.stopPropagation();
+      const k = (a.getAttribute('href') || '').replace(/^.*\//, '').replace('.dc.html', '');
+      if (lbl) lbl.textContent = L[k] || '';
+      pt.classList.remove('arr'); void pt.offsetWidth; pt.classList.add('out');
+      setTimeout(() => { a.dataset.go = '1'; a.click(); setTimeout(() => { delete a.dataset.go; pt.classList.remove('out'); }, 1500); }, 920);
+    }, true);
+  }
+  componentDidMount(){
+    this._sp = [];
+    { const root = document.querySelector('main.td');
+      if (root) { root.classList.add('td-js');
+        const check = () => { const vh = innerHeight; root.querySelectorAll('.rv:not(.on)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < vh * 0.94 && r.bottom > 0) el.classList.add('on'); }); };
+        let raf = 0; const sched = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); }); };
+        addEventListener('scroll', sched, { passive: true }); addEventListener('resize', sched); check();
+        const iv = setInterval(check, 500), t = setTimeout(() => clearInterval(iv), 8000);
+        this._sp.push(() => { removeEventListener('scroll', sched); removeEventListener('resize', sched); clearInterval(iv); clearTimeout(t); }); } }
+    this._backH = (e) => { const a = e.target.closest && e.target.closest('[data-back]'); if (!a) return;
+      if (/Explorations|projects/i.test(document.referrer || '') && history.length > 1) { e.preventDefault(); e.stopImmediatePropagation(); history.back(); return; }
+      const __b = 'Case-Sankalp.dc.html'; window.__backTo = __b; try { sessionStorage.setItem('pf_back', __b); } catch (err) {} };
+    document.addEventListener('click', this._backH, true);
+
+    { const R = document.querySelector('main.c2');
+      if (R) {
+        const chk = () => { const vh = innerHeight; R.querySelectorAll('.rv:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < vh * 0.94 && r.bottom > -40) el.classList.add('in'); }); };
+        let rq = 0; const sch = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; chk(); }); };
+        addEventListener('scroll', sch, { passive: true }); addEventListener('resize', sch); chk();
+        const iv2 = setInterval(chk, 400), t2 = setTimeout(() => clearInterval(iv2), 9000);
+        this._sp.push(() => { removeEventListener('scroll', sch); removeEventListener('resize', sch); clearInterval(iv2); clearTimeout(t2); });
+        R.querySelectorAll('[data-tabs]').forEach(w => { const bs = w.querySelectorAll('[data-tab]');
+          bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); const p = w.querySelector('#' + x.dataset.tab); if (p) p.classList.toggle('on', x === b); }); })); });
+        const fitTall = () => R.querySelectorAll('.ph.tall .scr').forEach(s => s.style.setProperty('--vh', s.clientHeight + 'px'));
+        fitTall(); setTimeout(fitTall, 600); addEventListener('resize', fitTall); this._sp.push(() => removeEventListener('resize', fitTall));
+        R.querySelectorAll('[data-drag]').forEach(el => { let d = 0, x0 = 0, s0 = 0;
+          el.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') return; d = 1; x0 = ev.clientX; s0 = el.scrollLeft; el.style.scrollSnapType = 'none'; el.style.cursor = 'grabbing'; });
+          addEventListener('pointermove', ev => { if (d) el.scrollLeft = s0 - (ev.clientX - x0); });
+          addEventListener('pointerup', () => { if (d) { d = 0; el.style.scrollSnapType = ''; el.style.cursor = ''; } }); });
+      } }
+    if (!this.root) return;
+    this.startTransitions();
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); this.io.unobserve(e.target); } }), { threshold: 0.06 });
+      this.root.querySelectorAll('.rv').forEach(el => this.io.observe(el));
+      this.vio = new IntersectionObserver((es) => es.forEach(e => { const v = e.target; v.muted = true; if (e.isIntersecting && !reduce) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: 0.2 });
+      this.root.querySelectorAll('video[data-auto]').forEach(v => { v.muted = true; this.vio.observe(v); });
+    } else this.root.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  }
+  componentWillUnmount(){ (this._sp || []).forEach(f => f()); document.removeEventListener('click', this._backH, true); [this.io, this.vio].forEach(o => o && o.disconnect()); }
+  renderVals(){ return {}; }
+}
+</script>
+</body>
+</html>

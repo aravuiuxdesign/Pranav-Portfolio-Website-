@@ -333,7 +333,7 @@ html.cv-lock,html.cv-lock body{overflow:hidden;overscroll-behavior:none}
 .cv-g3 .cv-m{aspect-ratio:4/3}
 .cv-g5{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px}
 .cv-g5 .cv-m{aspect-ratio:1}
-.cv-gm{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cv-gm{display:grid;grid-template-columns:1fr 1fr;gap:30px}.cv-gm>.cv-gmc:first-child{grid-column:1/-1}.cv-gml{display:inline-flex;align-items:center;gap:10px;margin-top:16px;height:48px;padding:0 22px;border-radius:999px;background:#0B0D14;color:#fff!important;font:500 15px Geist,sans-serif;text-decoration:none}.cv-gml:hover{background:#2D5BFF}
 .cv-big .cv-m{aspect-ratio:16/9}
 .cv-gmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:14px;margin-top:16px}
 .cv-gmt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;pointer-events:none}
@@ -923,10 +923,10 @@ html[data-theme="dark"] .ux-n{background:rgba(7,8,13,.8);color:#FFF}
 <sc-if value="{{m.isVid}}" hint-placeholder-val="{{ false }}"><video data-auto src="{{m.src}}" poster="{{m.poster}}" muted="" loop="" playsinline="" preload="none"></video><span class="cv-rec"><i></i>{{m.badge}}</span></sc-if>
 <sc-if value="{{m.isImg}}" hint-placeholder-val="{{ true }}"><img src="{{m.src}}" alt="{{m.title}}" loading="lazy" draggable="false"></sc-if>
 </span><span class="cv-sel" aria-hidden="true"><b></b><b></b><b></b><b></b><em>{{m.title}}</em></span></span><span class="cv-cap"><b>{{m.title}}</b><span>{{m.tag}}</span></span></button></sc-for></div></div></section>
-<section class="cv-fr cv-fr-gm" id="games" data-frame="games"><div class="cv-fl"><span><i>#</i>Unity games</span><span>02 games</span></div><div class="cv-fb"><div class="cv-gm"><sc-for list="{{gmItems}}" as="w" hint-placeholder-count="2"><div class="cv-gmc"><button type="button" class="cv-c cv-big" onClick="{{w.open}}" aria-label="Open {{w.title}}"><span class="cv-mw"><span class="cv-m">
+<section class="cv-fr cv-fr-gm" id="games" data-frame="games"><div class="cv-fl"><span><i>#</i>Games</span><span>03 games</span></div><div class="cv-fb"><div class="cv-gm"><sc-for list="{{gmItems}}" as="w" hint-placeholder-count="2"><div class="cv-gmc"><button type="button" class="cv-c cv-big" onClick="{{w.open}}" aria-label="Open {{w.title}}"><span class="cv-mw"><span class="cv-m">
 <sc-if value="{{w.isVid}}" hint-placeholder-val="{{ false }}"><video data-auto src="{{w.src}}" poster="{{w.poster}}" muted="" loop="" playsinline="" preload="none"></video><span class="cv-rec"><i></i>{{w.badge}}</span></sc-if>
 <sc-if value="{{w.isImg}}" hint-placeholder-val="{{ true }}"><img src="{{w.src}}" alt="{{w.title}}" loading="lazy" draggable="false"></sc-if>
-</span><span class="cv-sel" aria-hidden="true"><b></b><b></b><b></b><b></b><em>{{w.title}}</em></span></span><span class="cv-cap"><b>{{w.title}}</b><span>{{w.tag}}</span></span></button><div class="cv-gmt"><sc-for list="{{w.shots}}" as="sh" hint-placeholder-count="2"><img src="{{sh}}" alt="" loading="lazy" draggable="false"></sc-for></div></div></sc-for></div></div></section>
+</span><span class="cv-sel" aria-hidden="true"><b></b><b></b><b></b><b></b><em>{{w.title}}</em></span></span><span class="cv-cap"><b>{{w.title}}</b><span>{{w.tag}}</span></span></button><div class="cv-gmt"><sc-for list="{{w.shots}}" as="sh" hint-placeholder-count="2"><img src="{{sh}}" alt="" loading="lazy" draggable="false"></sc-for></div><sc-if value="{{w.hasCase}}" hint-placeholder-val="{{ false }}"><a class="cv-gml" href="{{w.caseHref}}">Read the game case study <span aria-hidden="true">→</span></a></sc-if></div></sc-for></div></div></section>
 <a href="About.html" class="cv-next"><span class="cv-eb cv-eb-d"><i></i>Next</span><b>Meet the person behind <span class="it">the work.</span></b><span class="cv-next-a">About me <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div>
 </div>
@@ -1297,7 +1297,7 @@ class Component extends DCLogic {
     })();
     const q = (s) => this.root.querySelector(s);
     const pt = q('[data-pt]'), lbl = q('[data-ptl]');
-    const L = { 'index': 'Home', 'Main': 'Home', 'About': 'About', 'Explorations': 'Projects', 'Case-Hotel': 'Q100', 'Case-Ainaa': 'Ainaa', 'Case-StudyPal': 'StudyPal', 'Case-Parallel': 'Parallel', 'Case-NomNom': 'Nom Nom', 'Case-Pawssible': 'Pawssible', 'Case-TestDevelopers': 'Test Developers' };
+    const L = { 'index': 'Home', 'Main': 'Home', 'About': 'About', 'Explorations': 'Projects', 'Case-Hotel': 'Q100', 'Case-Ainaa': 'Ainaa', 'Case-StudyPal': 'StudyPal', 'Case-Parallel': 'Parallel', 'Case-NomNom': 'Nom Nom', 'Case-Pawssible': 'Pawssible', 'Case-TestDevelopers': 'Test Developers', 'Case-Kirana': 'Kirana Fresh', 'Case-Dineora': 'Dineora', 'Case-Sankalp': 'Sankalp', 'Case-Hive': 'Hive', 'Case-Sky': 'Sky', 'Case-Rio': 'Rio' };
     window.__pgSeen = true;
     this.root.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href$=".html"]');
@@ -1375,7 +1375,12 @@ class Component extends DCLogic {
       ['06','Case-Ainaa.html','UX case study · AI fashion','AINAA — Beyond Search','Independent UX redesign of an AI fashion stylist: research, 11 problems, 14 before/after fixes.','assets/site/ainaa_card.webp','AINAA Beyond Search case study cover: magazine layout with a bride in a pink lehenga'],
       ['07','Case-Pawssible.html','Website','Pawssible','A foundation website that helps people adopt, volunteer and support its work.','assets/covers/pawssible-web.webp','Pawssible website on a laptop'],
       ['08','Case-PawssibleApp.html','Mobile app · Adoption','Pawssible — Adoption App','An adoption app for discovering pets, posting rescue appeals and following every enquiry home.','assets/covers/pawssible-app.webp','Pawssible adoption app cover'],
-      ['09','Case-TestDevelopers.html','Website · Real estate','Test Developers — Real Estate Homepage','A real estate homepage that builds trust, shows projects by status and turns visitors into site visits.','assets/covers/testdev.webp','Test Developers homepage on desktop and mobile']
+      ['09','Case-TestDevelopers.html','Website · Real estate','Test Developers — Real Estate Homepage','A real estate homepage that builds trust, shows projects by status and turns visitors into site visits.','assets/covers/testdev.webp','Test Developers homepage on desktop and mobile'],
+      ['10','Case-Kirana.html','App + back office · Quick commerce','Kirana Fresh — Grocery App','A neighbourhood grocery app with 11-minute delivery, shopping from a list and a back office the owner runs from his phone.','assets/covers/kirana.webp','Kirana Fresh grocery app on a phone beside the owner’s back office on a laptop'],
+      ['11','Case-Dineora.html','SaaS · Restaurants','Dineora — QR Table Ordering','QR table ordering: guests order from a photo menu and pay, staff run the floor from one live console.','assets/covers/dineora.webp','Dineora guest menu on a phone, staff console and Dino the chef mascot'],
+      ['12','Case-Sankalp.html','EdTech SaaS','Sankalp — Online Coaching Platform','One app for coaching classes, with focused experiences for owners, teachers, students and parents.','assets/covers/sankalp.webp','Sankalp app screens for owner, student and parent over a classroom photo'],
+      ['13','Case-Hive.html','Platform · Housing & city services','Hive — Settle Into Any City','Flats, PGs, flatmates, rentals and tiffins in one free platform for anyone moving to a new city.','assets/covers/hive.webp','Hive app screens beside a rented bedroom and a tiffin'],
+      ['14','Case-Sky.html','AI companion','Project Sky — AI Companion','A personal AI assistant with a living face, a voice and a memory, who wakes you up and rings your phone.','assets/covers/sky.webp','Project Sky app screens showing her glowing blue orb face and chat']
     ];
     this.UX = UXS.map(u => ({ num: u[0], href: u[1], cat: u[2], catL: 'UI/UX', title: u[3], desc: u[4], img: u[5], alt: u[6], src: u[5], prev: u[5], tool: 'Case study', tag: 'UI/UX · ' + u[2] }));
     const fix = (t) => t === '[Confirm software]' ? '3D' : t;
@@ -1383,6 +1388,7 @@ class Component extends DCLogic {
     const SI = sims.map(v => ({ src: v.src, poster: v.poster, title: v.title, tag: 'Blender · Simulation', cat: 'sim', catL: 'Simulation', tool: 'Blender', isVid: true, isImg: false, badge: 'Simulation', prev: v.poster }));
     const MI = models.map(m => ({ src: m.src, poster: '', title: m.title, tag: fix(m.tool) + ' · 3D model', cat: 'model', catL: '3D model', tool: fix(m.tool), isVid: false, isImg: true, prev: m.src }));
     const GM = [
+      { src: 'assets/work/rio/gameplay.mp4', poster: 'assets/work/rio/gameplay_poster.jpg', title: 'Rio: The Long Way Home', tag: 'JavaScript · 2D platformer · plays on phones', cat: 'game', catL: 'Game', tool: 'JavaScript', isVid: true, isImg: false, badge: 'Gameplay', prev: 'assets/work/rio/gameplay_poster.jpg', shots: ['assets/work/rio/frame-02.webp','assets/work/rio/g08_b.webp','assets/work/rio/start-plate.webp'], caseHref: 'Case-Rio.html', hasCase: true },
       { src: 'assets/site/v_woodlands.mp4', poster: 'assets/site/v_woodlands_poster.jpg', title: 'Woodlands 2', tag: 'Unity · 2D platformer', cat: 'game', catL: 'Game', tool: 'Unity', isVid: true, isImg: false, badge: 'Gameplay', prev: 'assets/site/v_woodlands_poster.jpg', shots: ['assets/explorations/gm_wood1.webp','assets/explorations/gm_wood2.webp'] },
       { src: 'assets/site/v_bongo.mp4', poster: 'assets/site/v_bongo_poster.jpg', title: 'Bongo Bash', tag: 'Unity · Pong-style game', cat: 'game', catL: 'Game', tool: 'Unity', isVid: true, isImg: false, badge: 'Gameplay', prev: 'assets/site/v_bongo_poster.jpg', shots: ['assets/explorations/gm_bongo.webp'] }
     ];
